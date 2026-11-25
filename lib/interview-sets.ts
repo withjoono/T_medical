@@ -12,7 +12,8 @@
  *   1. 공개 범위(unit)를 좁혀 쓰지 않는다 — '전 계열 공통' 문항은 그 대학 모든 학과 세트에 넣되 범위를 그대로 보인다.
  *      '의예과 외 학과' 로 공개된 문항은 의대 세트에 넣지 않는다.
  *   2. 대학이 질문을 공개하지 않은 문항은 질문을 지어내지 않는다 — 비공개라고 밝힌 공통 질문을 붙인다.
- *   3. 답변 시간은 대학이 밝히지 않았으므로 넣지 않는다(코치 기본값).
+ *   3. 답변 시간은 대학이 밝힌 값만 넣는다(OFFICIAL_TIME, 2026-11-25 소유자 「시간을 공개한 대학은 실제 시간을 넣는다」).
+ *      밝히지 않은 대학은 넣지 않는다(코치 기본값).
  *   4. 가천대 한의예과는 2027학년도 면접이 없어 세트를 만들지 않는다.
  *   5. 2·3 의 예외는 아래 REVIEW_FLOW 하나뿐이다(응시 후기로 진행을 맞춘 대학, 소유자 승인 2026-11-19 — data-rules.md 4-2).
  *      후기에서 온 문항과 연습용 시간은 '기출'·'대학이 밝힌 값'과 섞어 표기하지 않는다.
@@ -162,6 +163,67 @@ const REVIEW_FLOW: Record<string, ReviewFlow> = {
   },
 };
 
+/** -------------------------------------------------------------------------
+ *  대학이 면접 시간을 밝힌 곳 (2026-11-25 소유자: 「시간을 공개한 대학은 실제 시간을 넣어야지」 — data-rules.md 4-2)
+ *
+ *  값은 각 대학 2027 요강의 면접 방식 문장에서만 옮긴다(lib/mmi-schedule.ts · univ-interview.ts · *-interview.ts 의 format[] 과 같은 값).
+ *  요강에 시간이 없는 대학은 여기 넣지 않는다 — 후기·안내 자료에만 있는 시간은 REVIEW_FLOW 처럼 따로 승인받아 넣는다.
+ *
+ *   · total  : 서류(학생부) 기반 면접의 **전체 시간**. 대학은 문항별 시간을 밝히지 않으므로, 문항당 2분으로 나눠
+ *              전체 시간에 맞는 문항 수를 기본으로 골라 둔다(10분 → 5문항, 15분 → 7문항). 제시문·상황 문항이 섞인 세트에는 쓰지 않는다.
+ *   · room   : 면접실(고사실)마다 시간이 정해진 대학. 문항 하나를 면접실 하나로 보고 문항당 그 시간을 준다.
+ *  배포된 코치(question 엔진)는 rooms[0].answerSec 를 문항당 「답변 제한 시간」 기본값으로 쓴다(REVIEW_FLOW 주석과 같은 동작).
+ *  제시문을 읽는 준비 시간(연세대 미래 10분, 부산대 의예 10분, 서울대 약학 45분)은 아직 넣지 않았다 — 엔진의 준비 시간 안내가
+ *  초 단위(「생각할 시간 600초」)라 엔진을 먼저 고쳐야 한다.
+ *  ------------------------------------------------------------------------- */
+type OfficialTime =
+  | { kind: "total"; min: number; basis: string }
+  | { kind: "room"; min: number; rooms: number; basis: string };
+
+const SEC_PER_ITEM = 120;
+
+const OFFICIAL_TIME: Record<string, Partial<Record<GichulField | "all", OfficialTime>>> = {
+  cnu: { all: { kind: "total", min: 15, basis: "15분 이내 개별면접" } },
+  jnu: { all: { kind: "total", min: 15, basis: "학생부종합전형 면접 15분 이내" } },
+  gnu: { all: { kind: "total", min: 15, basis: "개별면접 15분 내외" } },
+  jeju: { all: { kind: "total", min: 15, basis: "15분 내외 개별 블라인드 면접" } },
+  dankook: { all: { kind: "total", min: 10, basis: "면접시간 1인당 10분 이내" } },
+  khu: { all: { kind: "total", min: 10, basis: "면접관 2인 대 지원자 1인, 10분 내외" } },
+  jbnu: { all: { kind: "total", min: 10, basis: "면접위원 3인, 약 10분" } },
+  pusan: { all: { kind: "total", min: 10, basis: "학생부 기반 면접 10분 내외" } },
+  chosun: { uidae: { kind: "total", min: 10, basis: "면접 시간 10분 내외" } },
+  cha: { yakdae: { kind: "total", min: 10, basis: "평가위원 3인 이상 대 지원자 1인, 10분 내외" } },
+  dongeui: { hanuidae: { kind: "total", min: 10, basis: "개별면접 1인당 10분 이내" } },
+  "dongguk-seoul": { yakdae: { kind: "total", min: 10, basis: "면접위원 2인, 10분" } },
+  kangwon: { chidae: { kind: "total", min: 10, basis: "개별 면접 1인당 10분 내외" } },
+  catholic: { yakdae: { kind: "total", min: 10, basis: "10분 내외 개별면접" } },
+  donga: { uidae: { kind: "total", min: 7, basis: "수험생별 2회 면접, 회당 7분 내외" } },
+  hallym: { uidae: { kind: "room", min: 10, rooms: 3, basis: "3개 면접실(인성·상황·모의상황), 각 10분 내외" } },
+  keimyung: { uidae: { kind: "room", min: 10, rooms: 3, basis: "3개 고사실(인성·상황·모의상황), 각 10분 내외" } },
+};
+
+/** 이 세트에 넣을 대학 공개 시간 — 없으면 null(코치 기본값) */
+function officialRoom(key: string, field: GichulField, items: SetItem[]): { answerSec: number; itemsPerRoom: number; timeNote: string } | null {
+  const t = OFFICIAL_TIME[key]?.[field] ?? OFFICIAL_TIME[key]?.all;
+  if (!t || !items.length) return null;
+  if (t.kind === "room") {
+    const n = Math.min(t.rooms, items.length);
+    return {
+      answerSec: t.min * 60,
+      itemsPerRoom: n,
+      timeNote: `대학 요강: ${t.basis}. 문항 하나를 면접실 하나로 보고 ${n}문항 · 문항당 ${t.min}분으로 연습합니다. 아래에서 바꿀 수 있습니다.`,
+    };
+  }
+  // 전체 시간은 서류(학생부) 기반 면접의 값이다 — 제시문·상황 문항이 있는 세트에는 쓰지 않는다
+  if (items.some((it) => PASSAGE_KINDS.has(it.meta?.kind ?? ""))) return null;
+  const n = Math.max(1, Math.min(Math.floor((t.min * 60) / SEC_PER_ITEM), items.length));
+  return {
+    answerSec: SEC_PER_ITEM,
+    itemsPerRoom: n,
+    timeNote: `대학 요강: ${t.basis}. 문항별 시간은 대학이 밝히지 않아, 전체 시간에 맞춰 ${n}문항 · 문항당 ${SEC_PER_ITEM / 60}분으로 나눠 연습합니다. 아래에서 바꿀 수 있습니다.`,
+  };
+}
+
 /** 후기의 진행 순서로 문항을 놓는다 — 첫 질문 → 가운데(생기부 기반 먼저, 모자라면 다음 문항으로 채움) → 마지막 질문 → 나머지.
  *  기본 선택이 앞에서부터 flow.items 개라서, 이 순서가 곧 기본 연습 순서다. 학생이 더 고른 문항은 마지막 질문 뒤에 온다. */
 function withFlow(items: SetItem[], flow: ReviewFlow): SetItem[] {
@@ -198,6 +260,8 @@ function baseSet(
   const years = [...g.years].sort();
   const flow = REVIEW_FLOW[u.key];
   const items = flow ? withFlow(g.items, flow) : g.items;
+  // 응시 후기로 맞춘 대학(REVIEW_FLOW)이 먼저다 — 그 대학은 요강에 시간이 없다
+  const official = flow ? null : officialRoom(u.key, field, items);
   return {
     spec: 1,
     id,
@@ -207,13 +271,14 @@ function baseSet(
     engine: "question",
     format: {
       pick: "student",
-      timeNote: flow?.timeNote ?? "대학이 문항별 답변 시간을 밝히지 않아 기본 시간으로 연습합니다. 아래에서 바꿀 수 있습니다.",
+      timeNote:
+        flow?.timeNote ?? official?.timeNote ?? "대학이 문항별 답변 시간을 밝히지 않아 기본 시간으로 연습합니다. 아래에서 바꿀 수 있습니다.",
       rooms: [
         {
-          label: flow ? "실전 순서 연습" : "기출 연습",
+          label: flow ? "실전 순서 연습" : official ? "실제 시간 연습" : "기출 연습",
           prepSec: PREP_SEC,
-          ...(flow ? { answerSec: flow.answerSec } : {}),
-          itemsPerRoom: Math.min(flow?.items ?? ITEMS_PER_SESSION, items.length),
+          ...(flow ? { answerSec: flow.answerSec } : official ? { answerSec: official.answerSec } : {}),
+          itemsPerRoom: official?.itemsPerRoom ?? Math.min(flow?.items ?? ITEMS_PER_SESSION, items.length),
         },
       ],
     },
