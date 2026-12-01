@@ -33,4 +33,7 @@ GitHub 에서는 브랜치 선택 메뉴의 Tags → `season-2026-12` 로 그때
 - T과기원 링크 `/admissions/2028/kaist` 의 연도.
 - 그사이 바뀐 공용 컴포넌트(`app/_site/components.tsx`)와 맞는지 `tsc --noEmit` 으로 확인.
 
+> 2026-12-01 태그 이후 `/uidae-junbi` 는 `/uidae-class/2028` 로 옮겼고 2029반·1년 로드맵·남은 면접 블록이 추가됐다.
+> 이 구성까지 보관한 태그는 `season-2026-12b` 다 — 내년에는 이쪽을 꺼내 쓴다.
+
 새 시즌을 보관할 때는 `git tag -a season-YYYY-MM -m "설명"` 후 `git push origin season-YYYY-MM`, 이 문서에 절을 추가한다.

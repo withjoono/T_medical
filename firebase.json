@@ -10,6 +10,11 @@
     ],
     "redirects": [
       {
+        "source": "/uidae-junbi",
+        "destination": "/uidae-class/2028",
+        "type": 301
+      },
+      {
         "source": "/promo/mmi",
         "destination": "/interview/mmi",
         "type": 301

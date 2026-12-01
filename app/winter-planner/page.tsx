@@ -45,7 +45,7 @@ import { breadcrumb } from "@/lib/jsonld";
  *  컨셉: 방학은 시작일과 끝나는 날이 정해진 통이다. 목표를 넣기 전에 쓸 수 있는 '칸'을 먼저 세고,
  *        장기 → 주간 → 하루 3단으로 나눠 매일 다시 계산한다. (기획: 겨울방학 플래너 기획서 2026-11-13)
  *  의대반: 별도 모집. 전교권 학생들끼리 매일 학습량 등으로 경쟁하는 구조 (2026-11-13 사용자).
- *          = 2028 의대준비반(/uidae-junbi)의 두 축 중 하나. 이 페이지의 의대반 섹션은 거기로 보낸다.
+ *          = 의대반 모집(/uidae-class · 하위 2028반·2029반)에서 쓰는 도구. 이 페이지의 의대반 섹션은 거기로 보낸다.
  *
  *  ⚠️ 이 파일에 없는 것 — 확정되면 넣는다. 추정으로 채우지 말 것.
  *    · 의대반 가격·정원·모집 기간·선발 기준, 방학 플래너 이용료
@@ -54,7 +54,7 @@ import { breadcrumb } from "@/lib/jsonld";
  *  ========================================================================= */
 
 const PATH = "/winter-planner";
-const MED_CLASS_PATH = "/uidae-junbi";
+const MED_CLASS_PATH = "/uidae-class";
 const PLANNER_URL = "https://studyplanner.kr";
 
 const DESCRIPTION =
@@ -215,8 +215,8 @@ const RELATED = [
   {
     href: MED_CLASS_PATH,
     icon: Stethoscope,
-    title: "2028 의대준비반",
-    body: "전교권 학생들의 반 — 겨울방학 플래너와 생기부 컨설팅 반을 함께.",
+    title: "의대반 모집 · 2028반 · 2029반",
+    body: "겨울방학부터 면접까지 1년 관리 로드맵과 학년별 반 안내.",
   },
   {
     href: "/uidae-consulting",
@@ -312,7 +312,7 @@ export default function WinterPlannerPage() {
         highlight="목표보다 칸을 먼저 셉니다"
         body="방학은 시작일과 끝나는 날이 정해져 있습니다. 그 안에 쓸 수 있는 시간을 세지 않고 목표부터 넣으면 2주 차에 무너집니다. 방학 플래너는 쓸 수 있는 칸을 먼저 세고, 교재별로 한 칸에 얼마나 해야 하는지 보여 준 뒤, 매일 남은 분량을 다시 나눠 줍니다."
         primaryHref="#medi-class"
-        primaryLabel="2028 의대준비반 안내"
+        primaryLabel="의대반 모집 안내"
         secondaryHref="#how"
         secondaryLabel="계획 짜는 방식 보기"
         Icon={Snowflake}
@@ -410,7 +410,7 @@ export default function WinterPlannerPage() {
         <PromoSection
           eyebrow="MEDICAL CLASS · 별도 모집"
           EyebrowIcon={Stethoscope}
-          title="2028 의대준비반 — 전교권 학생들이 매일 학습량으로 겨룹니다"
+          title="의대반 — 전교권 학생들이 매일 학습량으로 겨룹니다"
           subtitle="방학 플래너 위에서 운영하는 반입니다. 일반 이용과 따로 모집하고 있습니다."
         >
           <FeatureGrid items={MED_CLASS} columns={3} />
@@ -420,14 +420,13 @@ export default function WinterPlannerPage() {
             <div className="flex w-full flex-col items-start gap-6 px-7 py-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="display text-[1.0625rem] leading-snug text-ink-900">
-                  2028 의대준비반은 지금 모집 중입니다
+                  2028반 · 2029반을 지금 모집 중입니다
                 </h3>
                 <p className="mt-2.5 text-[14px] font-light leading-[1.85] text-ink-600">
-                  겨울방학 플래너는 의대준비반의 두 축 중 하나입니다. 생기부 컨설팅 반까지 포함한 전체
-                  구성을 확인해 보세요.
+                  겨울방학 플래너는 의대반 1년 관리의 출발점입니다. 학년별 반과 1년 로드맵을 확인해 보세요.
                 </p>
               </div>
-              <InkButton href={MED_CLASS_PATH} label="2028 의대준비반 보기" className="shrink-0" />
+              <InkButton href={MED_CLASS_PATH} label="의대반 모집 보기" className="shrink-0" />
             </div>
           </div>
         </PromoSection>
