@@ -23,6 +23,7 @@
 | [`seo-indexing.md`](seo-indexing.md) | 서치콘솔·네이버·IndexNow, 배포 후 색인 작업 |
 | [`static-export-and-deploy.md`](static-export-and-deploy.md) | 정적 export 제약, 수동 배포 |
 | [`satellite-header.md`](satellite-header.md) | 공통 헤더(GitHub Packages), CI Secret(`NODE_AUTH_TOKEN`) |
+| [`season-archive.md`](season-archive.md) | 해마다 다시 쓰는 페이지(의대 메인·의대준비반·겨울방학 플래너)를 꺼내 쓸 때 — 태그 `season-YYYY-MM` |
 | [`site-structure.md`](site-structure.md) | 네비게이션·죽은 `navigation.tsx` |
 | [`sibling-apps-drift.md`](sibling-apps-drift.md) | 형제 앱(Kwakiwon·Sakwan)과 공유하는 코드를 고칠 때 |
 

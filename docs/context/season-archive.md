@@ -1,0 +1,36 @@
+# 시즌 보관 — 내년 이맘때 다시 쓰는 페이지
+
+해마다 같은 시기에 다시 쓰는 페이지는 **git 태그**로 그 시점의 리포 전체를 보관한다.
+파일을 따로 복사해 두지 않는다(복사본은 타입 검사에 걸리고 원본과 어긋난다).
+
+## 2026년 12월 — 태그 `season-2026-12` (2026-12-01 사용자 요청)
+
+수능 이후 ~ 겨울방학 직전 시점의 사이트. 내년 이맘때 그대로 꺼내 쓴다.
+
+| 무엇 | 경로 | 파일 |
+|---|---|---|
+| 의대 메인(홈) | `/` | `app/page.tsx` · `app/_site/home.tsx` · `app/_site/admissions-calendar.tsx` |
+| 2028 의대준비반 | `/uidae-junbi` | `app/uidae-junbi/page.tsx` |
+| 겨울방학 플래너 | `/winter-planner` | `app/winter-planner/page.tsx` |
+| 의대반 모집 | `/uidae-class` | `app/uidae-class/page.tsx` · `recruitment.module.css` |
+| 네비·풋터 | 전 페이지 | `app/_site/chrome.tsx` |
+
+## 꺼내 쓰는 법
+
+```bash
+git show season-2026-12:app/_site/home.tsx            # 그때 내용 보기
+git checkout season-2026-12 -- app/_site/home.tsx     # 그 파일만 그때 것으로 되돌리기
+git diff season-2026-12 -- app/uidae-junbi/page.tsx   # 지금과 비교
+```
+
+GitHub 에서는 브랜치 선택 메뉴의 Tags → `season-2026-12` 로 그때 파일을 볼 수 있다.
+
+## 다시 쓸 때 고칠 것
+
+- 학년도: `2028` → 그해 기준(의대준비반 제목·메타, 메인의 `2027학년도 기준`).
+- 겨울방학 플래너 히어로의 `2026 겨울방학`, 용량 점검 예시 날짜.
+- 과기원 입증자료 5건 "내년부터 평가 대상" 문구 — 다음 해에는 이미 시행 중이므로 시제를 바꾼다.
+- T과기원 링크 `/admissions/2028/kaist` 의 연도.
+- 그사이 바뀐 공용 컴포넌트(`app/_site/components.tsx`)와 맞는지 `tsc --noEmit` 으로 확인.
+
+새 시즌을 보관할 때는 `git tag -a season-YYYY-MM -m "설명"` 후 `git push origin season-YYYY-MM`, 이 문서에 절을 추가한다.
