@@ -139,6 +139,17 @@ export default function UidaeInterviewPage() {
         ]}
       />
 
+      <PromoSection eyebrow="UNIVERSITIES" title="주요 대학 의대 면접 · 일정과 기출 분석">
+        <LinkCards items={[
+          { href: "/interview/uidae/snu", icon: FileText, title: "서울대 의대 면접", body: "전형별 일정과 상황·제시문·서류 기반 면접 기출 분석" },
+          { href: "/interview/uidae/yonsei", icon: FileText, title: "연세대 의대 면접", body: "면접 방식·평가요소와 공개 기출을 확인합니다." },
+          { href: "/interview/uidae/korea", icon: FileText, title: "고려대 의대 면접", body: "제시문 면접 일정과 평가 방식·준비 포인트" },
+          { href: "/interview/uidae/cau", icon: FileText, title: "중앙대 의대 면접", body: "전형별 면접 일정과 학생부 기반 질문 대비" },
+          { href: "/interview/uidae/gachon", icon: FileText, title: "가천대 의대 면접", body: "가천의약학 전형 일정과 공개 기출 분석" },
+          { href: "/interview/uidae/konyang", icon: FileText, title: "건양대 의대 면접", body: "전형마다 다른 면접 일정과 MMI 기출 분석" },
+        ]} columns={3} />
+      </PromoSection>
+
       <AdmissionsCalendar
         id="uidae-calendar"
         field="uiye"
