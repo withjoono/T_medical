@@ -34,52 +34,29 @@ async function walk(directory) {
   return files
 }
 
-// The public pages must remain renderable when a crawler skips subresources.
-// Inline only this build's first-load scripts/styles; keep the original hashed
-// files for client navigation and old documents. This is identical for all UAs.
-export async function inlineInitialAssets(html, root) {
-  const readAsset = async src => {
-    const path = resolve(root, '.' + decodeURIComponent(src))
-    if (relative(root, path).startsWith('..')) throw new Error(`Unsafe asset: ${src}`)
-    return readFile(path, 'utf8')
-  }
-  for (const match of [...html.matchAll(/<script\b([^>]*\bsrc="(\/_next\/static\/[^"?]+\.js)"[^>]*)><\/script>/gi)]) {
-    if (/\bnomodule\b/i.test(match[1])) continue
-    const source = (await readAsset(match[2])).replace(/<\/script/gi, '<\\/script')
-    html = html.replace(match[0], () => `<script data-static-src="${match[2]}">${source}</script>`)
-  }
-  for (const match of [...html.matchAll(/<link\b[^>]*\bhref="(\/_next\/static\/[^"?]+\.css)"[^>]*\/?\s*>/gi)]) {
-    let css = await readAsset(match[1])
-    // Relative CSS assets are relative to the stylesheet, not the HTML page.
-    css = css.replace(/url\((['"]?)([^)'"\s]+)\1\)/g, (all, quote, url) => {
-      if (/^(?:[a-z]+:|\/|#)/i.test(url)) return all
-      return `url(${quote}${new URL(url, 'https://static.invalid' + match[1]).pathname}${quote})`
-    })
-    html = html.replace(match[0], () => `<style data-static-href="${match[1]}">${css.replace(/<\/style/gi, '<\\/style')}</style>`)
-  }
-  // Avoid duplicate network work for scripts now delivered with the document.
-  return html.replace(/<link\b(?=[^>]*\brel="preload")(?=[^>]*\bas="script")(?=[^>]*\bhref="\/_next\/static\/)[^>]*\/?\s*>/gi, '')
-}
-
+// Preserve Next's static HTML and Flight payload. Shared JS/CSS stay in hashed,
+// cacheable files instead of being copied into every document. Deployments must
+// retain previous hashed chunks (CI archive) for already-open/cached documents.
 export async function prepareExport(root) {
   let updated = 0
   for (const path of await walk(root)) {
     const html = await readFile(path, 'utf8')
     // All script URLs must resolve inside this export before it can be deployed.
     const scripts = new Set([...initialChunks(html), ...[...html.matchAll(/<script\b[^>]*\bsrc="(\/_next\/static\/[^"]+)"/gi)].map(m => m[1])])
-    for (const src of scripts) {
+    const styles = [...html.matchAll(/<link\b[^>]*\bhref="(\/_next\/static\/[^"?]+\.css)"/gi)].map(m => m[1])
+    for (const src of new Set([...scripts, ...styles])) {
       const asset = resolve(root, '.' + decodeURIComponent(src))
       if (relative(root, asset).startsWith('..') || !(await stat(asset)).isFile()) {
         throw new Error(`Missing or unsafe chunk in ${path}: ${src}`)
       }
     }
-    const prepared = await inlineInitialAssets(prepareHtml(html), root)
+    const prepared = prepareHtml(html)
     if (prepared !== html) {
       await writeFile(path, prepared)
       updated++
     }
   }
-  console.log(`[static-chunks] validated export; prepared self-contained initial assets for ${updated} pages`)
+  console.log(`[static-chunks] validated export; prepared external initial assets for ${updated} pages`)
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
