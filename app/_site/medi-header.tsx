@@ -3,9 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { SatelliteHeader, type HeaderGroup } from "@tskool/satellite-header";
+import { SatelliteHeader, type HeaderGroup, type HeaderLinkProps } from "@tskool/satellite-header";
 import { useAuth } from "@/lib/use-auth";
 import { HUB_URL, getLoginUrl } from "@/lib/auth";
+import { consultAttrs } from "@/lib/contact";
+
+/** 헤더 링크 — 「상담 문의」(#contact)는 거북이 안내 데스크의 전문가 전화 요청 창을 연다(lib/contact.ts). */
+const HeaderLink = ({ href, ...rest }: HeaderLinkProps) => <Link href={href} {...rest} {...consultAttrs(href)} />;
 
 const intro = (id: string) => `https://www.tskool.kr/apps/${id}`;
 const groups: HeaderGroup[] = [
@@ -65,7 +69,7 @@ export function MediHeader({ items }: { items: Item[] }) {
           }
         : {}),
     }));
-  return <SatelliteHeader brand={{ name: "T메디", suffix: "메디", caption: "의대·치대·한의대·약대·수의대 입시", logoSrc: "/logo.png?v=2" }} groups={groups} nav={[...nav, { href: "#contact", label: "상담 문의" }]} pathname={pathname} LinkComponent={Link} account={{ isAuthenticated, isLoading, userName: user?.userName, loginUrl, onLogout: logout }} utilities={{
+  return <SatelliteHeader brand={{ name: "T메디", suffix: "메디", caption: "의대·치대·한의대·약대·수의대 입시", logoSrc: "/logo.png?v=2" }} groups={groups} nav={[...nav, { href: "#contact", label: "상담 문의" }]} pathname={pathname} LinkComponent={HeaderLink} account={{ isAuthenticated, isLoading, userName: user?.userName, loginUrl, onLogout: logout }} utilities={{
     productsUrl: `${HUB_URL}/products`, loginUrl, accountLinkageUrl: `${HUB_URL}/account-linkage`,
     shareTitle: "의약학 진학 정보, 함께 보기", shareDescription: "현재 전형 안내를 공유하거나 T스쿨에서 선생님·학부모 계정을 연결하세요.",
     notifications: <div><p>개인 알림은 이 앱에 연결되어 있지 않습니다.</p>{isLoading ? <p>계정 확인 중…</p> : isAuthenticated ? <><p>{user?.userName || "회원"}님으로 로그인되어 있습니다.</p><a className="utility-action" href={`${HUB_URL}/notifications`}>T스쿨 알림 확인 ↗</a><button type="button" className="utility-secondary" onClick={logout}>T메디 로그아웃</button></> : <a className="utility-action" href={loginUrl}>T스쿨 로그인 ↗</a>}</div>,

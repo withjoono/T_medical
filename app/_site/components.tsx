@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check, LucideIcon } from "lucide-react";
+import { consultAttrs } from "@/lib/contact";
 
 /** =========================================================================
  *  T Medi — promo 디자인 시스템
@@ -62,6 +63,7 @@ function LightButton({ href, label }: { href: string; label: string }) {
   return (
     <Link
       href={href}
+      {...consultAttrs(href)}
       className="group inline-flex items-center gap-2.5 rounded-sm bg-paper px-8 py-4 text-[15px] font-semibold tracking-tight text-ink transition duration-300 hover:bg-white"
     >
       {label}
@@ -86,6 +88,7 @@ export function InkButton({
   return (
     <Link
       href={href}
+      {...consultAttrs(href)}
       className={`group inline-flex items-center justify-center gap-2.5 rounded-sm bg-ink px-8 py-4 text-[15px] font-semibold tracking-tight text-paper transition duration-300 hover:bg-ink-800 ${className}`}
     >
       {label}
@@ -166,6 +169,7 @@ export function PromoHero({
           {secondaryHref && (
             <Link
               href={secondaryHref}
+              {...consultAttrs(secondaryHref)}
               className="inline-flex items-center rounded-sm border border-white/25 px-8 py-4 text-[15px] font-medium tracking-tight text-white transition duration-300 hover:border-white/60 hover:bg-white/5"
             >
               {secondaryLabel || "더 알아보기"}

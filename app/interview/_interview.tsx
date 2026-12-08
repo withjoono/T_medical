@@ -289,7 +289,7 @@ export function ClassCtaBand({ typeName }: { typeName: string }) {
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="#contact"
+            href="#contact" data-tskool-consult="expert"
             className="inline-flex items-center gap-2 border border-paper bg-paper px-6 py-3 text-sm font-medium text-ink transition-colors hover:bg-paper-100"
           >
             면접 수업 문의하기

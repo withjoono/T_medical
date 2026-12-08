@@ -174,7 +174,7 @@ export function FieldClassLine({
         <div className="flex shrink-0 flex-wrap gap-3">
           <ClassDetailButton plan={plan} />
           <Link
-            href="#contact"
+            href="#contact" data-tskool-consult="expert"
             className="inline-flex items-center gap-2 border border-paper bg-paper px-5 py-2.5 text-sm font-medium text-ink hover:bg-paper-100"
           >
             문의하기

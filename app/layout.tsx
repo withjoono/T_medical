@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import Script from "next/script"
 import "./globals.css"
 import "@tskool/satellite-header/styles.css"
 import { SiteChrome } from "./_site/chrome"
@@ -77,6 +78,11 @@ export default function RootLayout({
       <body className="antialiased">
         <JsonLdAll items={[organization(), website()]} />
         <SiteChrome>{children}</SiteChrome>
+        {/* 거북쌤 안내 데스크 + 전문가 전화 요청 — 허브 공용 창. 번호는 허브에 저장되고 원장님께 문자가 간다 (Hub docs/context/consult-desk.md)
+            · 상담 버튼(#contact 로 가는 링크)은 lib/contact.ts 의 consultAttrs 로 data-tskool-consult="expert" 를 달아 이 창을 연다.
+            · data-bottom=93 : /interview/me 휴대폰 화면 아래 고정 버튼 막대(features/interview-system/todo.tsx, 약 73px) + 20.
+              막대 높이를 바꾸면 이 값도 함께 고친다. */}
+        <Script src="https://www.tskool.kr/consult-widget.js" data-app="medi" data-bottom="93" strategy="afterInteractive" />
       </body>
     </html>
   )

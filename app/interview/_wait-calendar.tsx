@@ -113,7 +113,7 @@ export function WaitCalendar({ univShort, interviewDays }: { univShort: string; 
 
       <div className="mt-8 text-center">
         <Link
-          href="#contact"
+          href="#contact" data-tskool-consult="expert"
           className="inline-flex items-center gap-2 border border-ink bg-ink px-6 py-3 text-sm font-medium text-paper hover:bg-ink-800"
         >
           대기 걸어 두기
