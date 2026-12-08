@@ -34,7 +34,7 @@ function basisLabel(q: UnivGichulQuestion) {
 
 function QuestionCard({ q, n }: { q: UnivGichulQuestion; n: number }) {
   // 가이드북 예시는 출제 학년도가 아니라 가이드북 학년도다 — '2026학년도'로 쓰면 기출처럼 읽힌다
-  const yearText = /가이드북/.test(q.src ?? "") ? `${q.year} 가이드북 예시` : `${q.year}학년도`;
+  const yearText = /가이드북 예시|기출 아님/.test(q.src ?? "") ? `${q.year} 가이드북 예시` : `${q.year}학년도`;
   const meta = [yearText, q.unit, q.kind, q.subject].filter(Boolean).join(" · ");
   return (
     <article className="border border-hair-strong bg-white p-6 sm:p-8">
@@ -128,7 +128,9 @@ function intro(u: UnivGichul, field: GichulField, qs: UnivGichulQuestion[]) {
     return `${iga(u.short)} 공개한 선행학습 영향평가 보고서에는 이 계열 면접의 문항 예시가 없습니다. 보고서가 밝힌 면접 성격과 준비 방향만 정리했습니다.`;
   }
   if (fields.length === 1 || qs.length === total) {
-    return `${iga(u.short)} 선행학습 영향평가 보고서로 공개한 ${yearText}면접 문항을 ${total}개 카드로 하나씩 분석했습니다.${scopeText}${exText}`;
+    const viaGuide = u.questions.some((q) => /모집단위별 면접질문/.test(q.src ?? ""));
+    const via = viaGuide ? "선행학습 영향평가 보고서와 학생부위주전형 가이드북으로" : "선행학습 영향평가 보고서로";
+    return `${iga(u.short)} ${via} 공개한 ${yearText}면접 문항을 ${total}개 카드로 하나씩 분석했습니다.${scopeText}${exText}`;
   }
   return `${iga(u.short)} 공개한 ${yearText}면접 문항을 ${total}개 카드로 분석해 계열 페이지에 나눠 실었고, 이 페이지에는 ${qs.length}개가 있습니다.${scopeText}${exText}`;
 }
