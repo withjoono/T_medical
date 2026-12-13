@@ -39,6 +39,7 @@ import { UNIV_PAGES, getUnivPage, quotaByType } from "@/lib/univ";
 import { CrossFieldLinks } from "../../_crossfield";
 import { ClassStory, type ClassKind } from "../../_class-story";
 import { WaitCalendar } from "../../_wait-calendar";
+import { INTERVIEW_SEASON_OPEN } from "@/lib/season";
 import { crossFieldLinks } from "@/lib/field-crosslinks";
 import { JsonLdAll } from "@/components/json-ld";
 import { article, breadcrumb, course } from "@/lib/jsonld";
@@ -522,7 +523,7 @@ export default async function UidaeInterviewUnivPage({
       )}
 
       {/* 예약 안내 달력 — 모든 면접 대학에서 한 번만 표시. 내용은 클라이언트에서 오늘 기준으로 그린다 */}
-      {!noInterview && (
+      {!noInterview && INTERVIEW_SEASON_OPEN && (
         <PromoSection eyebrow="BOOKING" EyebrowIcon={CalendarDays} title="면접 수업 예약 현황">
           <WaitCalendar univShort={u.short} interviewDays={interviewDays} />
         </PromoSection>

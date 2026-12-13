@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BUILT_ON_KST, INTERVIEW_ROWS } from "@/lib/medical-class";
 import { WinterClassBand } from "./season-band";
 import { RemainingInterviewsSection } from "./remaining-interviews";
+import { INTERVIEW_SEASON_OPEN } from "@/lib/season";
 import { AdmissionsCalendar } from "./admissions-calendar";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -134,11 +135,11 @@ export default function Home() {
 
       {/* 시즌 밴드 — 지금은 겨울방학 의대반 모집(2026-12-13 추석/10월 연휴 밴드를 대체). 시즌이 바뀌면 갈아 끼운다. */}
       <WinterClassBand />
-      {/* 남은 의대 면접 — 오늘 이후 면접이 없으면 섹션째 사라진다 */}
-      <RemainingInterviewsSection rows={INTERVIEW_ROWS} builtOn={BUILT_ON_KST} />
+      {/* 남은 의대 면접 · 입시 캘린더 — 시즌 중에만(lib/season.ts). 2026-12-13 시즌 종료로 꺼 둠 */}
+      {INTERVIEW_SEASON_OPEN && <RemainingInterviewsSection rows={INTERVIEW_ROWS} builtOn={BUILT_ON_KST} />}
+      <AdmissionsCalendar />
 
       {/* 의대 진학 경로 — 이 사이트의 핵심 축 */}
-      <AdmissionsCalendar />
       <PromoSection
         eyebrow="ROUTES"
         EyebrowIcon={Compass}

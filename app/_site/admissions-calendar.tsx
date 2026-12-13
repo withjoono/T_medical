@@ -13,6 +13,7 @@ import {
   type FieldKey,
   type KindKey,
 } from "@/lib/admissions-calendar";
+import { INTERVIEW_SEASON_OPEN } from "@/lib/season";
 
 /** =========================================================================
  *  메인 입시 캘린더 — 의 · 치 · 한 · 약 · 수 전 계열.
@@ -64,7 +65,12 @@ type Props = {
   lead?: ReactNode;
 };
 
-export function AdmissionsCalendar({
+/** 시즌이 끝나면(lib/season.ts INTERVIEW_SEASON_OPEN = false) 어디서든 그리지 않는다. */
+export function AdmissionsCalendar(props: Props = {}) {
+  return INTERVIEW_SEASON_OPEN ? <AdmissionsCalendarInner {...props} /> : null;
+}
+
+function AdmissionsCalendarInner({
   field: lockedField,
   kinds: allowedKinds,
   id = "admissions-calendar-title",

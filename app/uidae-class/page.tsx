@@ -7,10 +7,11 @@ import { CONTACT_PHONE, CONTACT_TEL } from "@/lib/contact";
 import { BUILT_ON_KST, INTERVIEW_ROWS, MEDICAL_CLASS_GRADES } from "@/lib/medical-class";
 import { YearRoadmap } from "../_site/year-roadmap";
 import { RemainingInterviews } from "../_site/remaining-interviews";
+import { INTERVIEW_SEASON_OPEN } from "@/lib/season";
 import { SemesterBar } from "./_infographics";
 import styles from "./recruitment.module.css";
 
-/** 페이지 순서 (2026-12-01 사용자): 히어로 → 1년 관리 로드맵 → 학년별 반(2028반·2029반) → 운영 방식 → 2027 남은 의대 면접(맨 하단).
+/** 페이지 순서 (2026-12-01 사용자): 히어로 → 1년 관리 로드맵 → 학년별 반(2028반·2029반) → 운영 방식 → 2027 남은 의대 면접(맨 하단, 시즌 중에만).
  *  학년별 내용은 하위 페이지(./2028 · ./2029)에만 둔다 — 여기와 겹치게 쓰지 않는다. */
 
 const TITLE = "의대반·약대반·수의대반 모집 | T메디 메디컬 목표반";
@@ -152,12 +153,15 @@ export default function UidaeClassPage() {
         </PromoSection>
       </div>
 
-      <div id="interviews-left" className={styles.anchor}>
-        <PromoSection eyebrow="2027 INTERVIEWS" title="2027 의대, 아직 남은 면접" subtitle="올해 수험생을 위한 안내입니다. 면접이 남은 대학을 날짜순으로 모았습니다. 대학을 누르면 면접 방식과 수업 안내로 이어집니다.">
-          <RemainingInterviews rows={INTERVIEW_ROWS} builtOn={BUILT_ON_KST} />
-          <p className={styles.conditions}><Link href="/interview/uidae" className={styles.textLink}>의대 면접 수업 안내</Link>　·　<Link href="/interview/ai" className={styles.textLink}>AI 모의면접 해 보기</Link></p>
-        </PromoSection>
-      </div>
+      {/* 2027 남은 의대 면접 — 시즌 중에만(lib/season.ts). 2026-12-13 시즌 종료로 꺼 둠 */}
+      {INTERVIEW_SEASON_OPEN && (
+        <div id="interviews-left" className={styles.anchor}>
+          <PromoSection eyebrow="2027 INTERVIEWS" title="2027 의대, 아직 남은 면접" subtitle="올해 수험생을 위한 안내입니다. 면접이 남은 대학을 날짜순으로 모았습니다. 대학을 누르면 면접 방식과 수업 안내로 이어집니다.">
+            <RemainingInterviews rows={INTERVIEW_ROWS} builtOn={BUILT_ON_KST} />
+            <p className={styles.conditions}><Link href="/interview/uidae" className={styles.textLink}>의대 면접 수업 안내</Link>　·　<Link href="/interview/ai" className={styles.textLink}>AI 모의면접 해 보기</Link></p>
+          </PromoSection>
+        </div>
+      )}
 
       <section className={styles.cta} aria-labelledby="join-title"><p className={styles.eyebrow}>의대반 · 약대반 · 수의대반 모집</p><h2 id="join-title">내 방식의 공부,<br />이제 함께 이어가세요.</h2><p>어느 반을 희망하는지, 지금 어떤 도움이 필요한지 들려주세요.</p><div className={styles.actions}><a href={CONTACT_ANCHOR} className={styles.lightButton}>모집 상담 문의</a><a href={CONTACT_TEL} className={styles.phone}>전화 상담 {CONTACT_PHONE}</a></div></section>
     </div>

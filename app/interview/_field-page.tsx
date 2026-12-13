@@ -25,6 +25,7 @@ import {
 import { CrossFieldLinks, FieldPeerFacts } from "./_crossfield";
 import { ClassStory, type ClassKind } from "./_class-story";
 import { WaitCalendar } from "./_wait-calendar";
+import { INTERVIEW_SEASON_OPEN } from "@/lib/season";
 import { profile, teachersForField, type FieldTeacherKey } from "@/lib/teachers";
 import { crossFieldLinks, fieldPeerContext } from "@/lib/field-crosslinks";
 import { gachonGichulFor } from "@/lib/gachon-gichul";
@@ -389,7 +390,7 @@ export function FieldUnivPage({ field, univ: u }: { field: FieldPage; univ: Fiel
       )}
 
       {/* 예약 현황 달력 — 내용은 클라이언트에서 오늘 기준으로 그린다(_wait-calendar.tsx) */}
-      {!none && (
+      {!none && INTERVIEW_SEASON_OPEN && (
         <PromoSection eyebrow="BOOKING" EyebrowIcon={CalendarDays} title="면접 수업 예약 현황" tone="muted">
           <WaitCalendar
             univShort={u.short}
