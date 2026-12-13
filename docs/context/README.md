@@ -14,6 +14,7 @@
 | [`mock-sets.md`](mock-sets.md) | 의·치·한·약·수 모의면접 세트(서울대 MMI·수능 이후 의대 33곳·치한약수 31개, 채점기준·등수 규칙)를 고치거나, MMI 실전 탭 서버 카탈로그로 다시 내보낼 때 |
 | [`sim-review.md`](sim-review.md) | MMI 실전 모의면접의 복기 카드 · 질문 없는 방 · 지난 수업 과제를 고치거나 서버(susi-back)로 옮길 때, 서울대 면접 페이지의 그 설명을 고칠 때 |
 | [`scope-boundaries.md`](scope-boundaries.md) | "이걸 이 리포에서 고치나?"가 애매할 때 (Hub·Susi·Interview·Music_College) |
+| [`cobrowse.md`](cobrowse.md) | 함께 보기(상담 중 같은 화면 따라가기·TV 화면)를 켜거나 시험할 때, 허브 통로를 붙일 때 — 기본 꺼짐 |
 
 ## 운영·교훈
 

@@ -6,6 +6,8 @@ import "@tskool/satellite-header/styles.css"
 import { SiteChrome } from "./_site/chrome"
 import { JsonLdAll } from "@/components/json-ld"
 import { organization, website } from "@/lib/jsonld"
+import { Cobrowse } from "@/components/cobrowse"
+import { COBROWSE_MODE } from "@/lib/cobrowse/config"
 
 const SITE_URL = "https://tmedi.kr"
 const DESCRIPTION =
@@ -78,6 +80,8 @@ export default function RootLayout({
       <body className="antialiased">
         <JsonLdAll items={[organization(), website()]} />
         <SiteChrome>{children}</SiteChrome>
+        {/* 함께 보기(상담 중 같은 화면 따라가기) — NEXT_PUBLIC_COBROWSE 로 켠 빌드에서만 붙는다. 기본은 꺼짐(docs/context/cobrowse.md) */}
+        {COBROWSE_MODE !== "off" ? <Cobrowse mode={COBROWSE_MODE} /> : null}
         {/* 거북쌤 안내 데스크 + 전문가 전화 요청 — 허브 공용 창. 번호는 허브에 저장되고 원장님께 문자가 간다 (Hub docs/context/consult-desk.md)
             · 상담 버튼(#contact 로 가는 링크)은 lib/contact.ts 의 consultAttrs 로 data-tskool-consult="expert" 를 달아 이 창을 연다.
             · data-bottom=93 : /interview/me 휴대폰 화면 아래 고정 버튼 막대(features/interview-system/todo.tsx, 약 73px) + 20.
