@@ -13,7 +13,7 @@ import { Snowflake, Sprout, FileCheck2, MessagesSquare, Flag, CalendarRange } fr
 type Program = { label: string; href?: string; option?: boolean };
 type Stage = { icon: LucideIcon; when: string; months: string; title: string; body: string; programs: Program[] };
 
-const STAGES: Stage[] = [
+export const ROADMAP_STAGES: Stage[] = [
   {
     icon: Snowflake,
     when: "겨울방학",
@@ -106,7 +106,7 @@ export function YearRoadmap() {
       </div>
 
       <ol className="grid border-l border-hair-strong bg-paper-50 lg:grid-cols-5">
-        {STAGES.map((s, i) => {
+        {ROADMAP_STAGES.map((s, i) => {
           const Icon = s.icon;
           return (
             <li key={s.when} className="relative border-b border-r border-hair-strong px-6 pb-7 pt-6">

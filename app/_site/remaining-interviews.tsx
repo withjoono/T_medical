@@ -2,25 +2,18 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MessagesSquare } from "lucide-react";
+import type { InterviewRow } from "@/lib/medical-class";
+import { PromoSection } from "./components";
 
 /** =========================================================================
  *  남은 의대 면접 — 오늘 이후 면접일만 날짜별로 묶어 보여 준다 (2026-12-01 사용자 요청)
  *
- *  ⚠️ 날짜는 부모(서버)가 lib/univ.ts → lib/mmi-schedule.ts 에서 뽑아 넘긴다. 이 파일에 날짜를 적지 않는다.
+ *  ⚠️ 날짜는 부모(서버)가 lib/medical-class.ts 의 INTERVIEW_ROWS 를 넘긴다(원천 lib/mmi-schedule.ts). 이 파일에 날짜를 적지 않는다.
  *  정적 export 라 빌드 시점 날짜로 한 번 그리고, 브라우저에서 오늘 날짜로 다시 거른다(지난 면접이 남지 않게).
  *  ========================================================================= */
 
-export type InterviewRow = {
-  /** 면접일 ISO(YYYY-MM-DD) */
-  date: string;
-  /** "12월 5일(토)" — 서버에서 formatKo 로 만든다 */
-  dateLabel: string;
-  slug: string;
-  short: string;
-  /** 그날 면접이 있는 전형 이름들 */
-  tracks: string[];
-};
+export type { InterviewRow };
 
 /** 한국 시간 기준 오늘(YYYY-MM-DD) */
 function todayKST(): string {
@@ -82,5 +75,23 @@ export function RemainingInterviews({ rows, builtOn }: { rows: InterviewRow[]; b
         })}
       </ol>
     </div>
+  );
+}
+
+/** 메인용 — 남은 면접이 없으면 섹션째 숨긴다(끝났다는 안내를 메인에 남기지 않는다). */
+export function RemainingInterviewsSection({ rows, builtOn }: { rows: InterviewRow[]; builtOn: string }) {
+  const [today, setToday] = useState(builtOn);
+  useEffect(() => setToday(todayKST()), []);
+  if (!rows.some((r) => r.date >= today)) return null;
+  return (
+    <PromoSection
+      eyebrow="2027 INTERVIEWS"
+      EyebrowIcon={MessagesSquare}
+      title="2027 의대, 아직 남은 면접"
+      subtitle="면접이 남은 대학을 날짜순으로 모았습니다. 대학을 누르면 면접 방식과 수업 안내로 이어집니다."
+      tone="muted"
+    >
+      <RemainingInterviews rows={rows} builtOn={builtOn} />
+    </PromoSection>
   );
 }

@@ -4,32 +4,14 @@ import { ArrowUpRight, BookOpen, Check, ClipboardList, FileText, MessageCircle, 
 import { PromoSection } from "../_site/components";
 import { CONTACT_ANCHOR } from "../_site/chrome";
 import { CONTACT_PHONE, CONTACT_TEL } from "@/lib/contact";
-import { UNIV_PAGES } from "@/lib/univ";
-import { formatKo, toISO } from "@/lib/mmi-schedule";
+import { BUILT_ON_KST, INTERVIEW_ROWS, MEDICAL_CLASS_GRADES } from "@/lib/medical-class";
 import { YearRoadmap } from "../_site/year-roadmap";
-import { RemainingInterviews, type InterviewRow } from "../_site/remaining-interviews";
+import { RemainingInterviews } from "../_site/remaining-interviews";
 import { SemesterBar } from "./_infographics";
 import styles from "./recruitment.module.css";
 
 /** 페이지 순서 (2026-12-01 사용자): 히어로 → 1년 관리 로드맵 → 학년별 반(2028반·2029반) → 운영 방식 → 2027 남은 의대 면접(맨 하단).
  *  학년별 내용은 하위 페이지(./2028 · ./2029)에만 둔다 — 여기와 겹치게 쓰지 않는다. */
-
-/** 학년별 반 — done = 수시 반영 다섯 학기 중 지나간 학기 수 */
-const GRADES = [
-  { href: "/uidae-class/2028", year: "2028반", grade: "현 고2 · 예비 고3", done: 4, line: "마지막 겨울방학부터 면접까지 1년", points: ["생기부 · 수시 방향 확정", "매일 학습량 경쟁", "옵션 · 과학기술원 지원"] },
-  { href: "/uidae-class/2029", year: "2029반", grade: "현 고1 · 예비 고2", done: 2, line: "학기가 셋 남았을 때 설계부터, 2년", points: ["고2 한 해 탐구 · 내신 설계", "모의고사 흐름 쌓기", "3학년은 1년 로드맵대로"] },
-];
-
-/** 2027 남은 의대 면접 — 날짜는 lib/mmi-schedule.ts 가 SSOT. 지난 면접은 RemainingInterviews 가 오늘 날짜로 거른다. */
-const INTERVIEW_ROWS: InterviewRow[] = UNIV_PAGES.flatMap((u) => {
-  const byDate = new Map<string, string[]>();
-  for (const t of u.interview?.tracks ?? []) {
-    if (!t.interview) continue;
-    byDate.set(t.interview, [...(byDate.get(t.interview) ?? []), t.name]);
-  }
-  return Array.from(byDate, ([date, tracks]) => ({ date, dateLabel: formatKo(date), slug: u.slug, short: u.short, tracks }));
-}).sort((a, b) => a.date.localeCompare(b.date) || a.short.localeCompare(b.short, "ko"));
-const BUILT_ON = toISO(new Date(Date.now() + 9 * 3600 * 1000));
 
 const TITLE = "의대반·약대반·수의대반 모집 | T메디 메디컬 목표반";
 const DESCRIPTION = "학원·인강·교재는 내 방식대로. 선생님이 학습 계획, 상담, 반 관리와 생기부 컨설팅을 맡고, 같은 목표의 학생들은 플래너에서 학습량을 겨룹니다. 의대반·약대반·수의대반 별도 모집.";
@@ -104,7 +86,7 @@ export default function UidaeClassPage() {
       <div id="grades" className={styles.anchor}>
         <PromoSection eyebrow="NOW RECRUITING · 겨울방학" title="이번 겨울방학, 두 학년을 모집합니다" subtitle="같은 관리, 다른 출발점입니다. 학생부에 남은 학기 수가 다르기 때문에 겨울방학에 할 일도 다릅니다." tone="muted">
           <div className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2">
-            {GRADES.map((g) => (
+            {MEDICAL_CLASS_GRADES.map((g) => (
               <Link key={g.href} href={g.href} className="group flex flex-col border border-hair-strong bg-white p-7 transition-colors hover:border-jade-600">
                 <div className="flex items-start justify-between">
                   <div><p className="display text-[1.75rem] leading-none text-ink-900">{g.year}</p><p className="mt-2 text-[13px] text-brass-600">{g.grade}</p></div>
@@ -172,7 +154,7 @@ export default function UidaeClassPage() {
 
       <div id="interviews-left" className={styles.anchor}>
         <PromoSection eyebrow="2027 INTERVIEWS" title="2027 의대, 아직 남은 면접" subtitle="올해 수험생을 위한 안내입니다. 면접이 남은 대학을 날짜순으로 모았습니다. 대학을 누르면 면접 방식과 수업 안내로 이어집니다.">
-          <RemainingInterviews rows={INTERVIEW_ROWS} builtOn={BUILT_ON} />
+          <RemainingInterviews rows={INTERVIEW_ROWS} builtOn={BUILT_ON_KST} />
           <p className={styles.conditions}><Link href="/interview/uidae" className={styles.textLink}>의대 면접 수업 안내</Link>　·　<Link href="/interview/ai" className={styles.textLink}>AI 모의면접 해 보기</Link></p>
         </PromoSection>
       </div>

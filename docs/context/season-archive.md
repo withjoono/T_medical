@@ -15,6 +15,17 @@
 | 의대반 모집 | `/uidae-class` | `app/uidae-class/page.tsx` · `recruitment.module.css` |
 | 네비·풋터 | 전 페이지 | `app/_site/chrome.tsx` |
 
+## 메인 시즌 밴드
+
+메인(`app/_site/home.tsx`) 상단 히어로 바로 아래에 **시즌 밴드 하나**를 둔다. 시즌이 바뀌면 이 밴드만 갈아 끼운다.
+
+| 시기 | 밴드 | 파일 |
+|---|---|---|
+| 2026 추석 ~ 10월 연휴 | 추석/10월 연휴 의대 면접반 | `lib/chuseok-class.ts` (밴드는 2026-12-13 메인에서 제거, `/interview/chuseok` 페이지는 남음) |
+| 2026-12 ~ 겨울방학 | 겨울방학 의대반 모집(2028반·2029반 + 1년 관리 미니 로드맵) | `app/_site/season-band.tsx` · `lib/medical-class.ts` |
+
+밴드 아래 **2027 남은 의대 면접**(`RemainingInterviewsSection`)은 오늘 이후 면접이 없으면 메인에서 저절로 사라진다.
+
 ## 꺼내 쓰는 법
 
 ```bash
