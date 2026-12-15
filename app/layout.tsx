@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/logo.png?v=2", type: "image/png" },
+      { url: "/logo.png?v=3", type: "image/png" },
     ],
-    apple: "/logo.png?v=2",
+    apple: "/logo.png?v=3",
   },
   // URL 공유 시(카톡·슬랙 등) 뜨는 미리보기
   openGraph: {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: SITE_URL,
     locale: "ko_KR",
-    images: [{ url: "/og-image.png?v=2", width: 1200, height: 630, alt: "T메디" }],
+    images: [{ url: "/og-image.png?v=3", width: 1200, height: 630, alt: "T메디" }],
   },
   // 검색엔진 소유 확인 — 확인이 끝난 뒤에도 지우면 안 된다(지우면 소유권이 풀림).
   // Google Search Console: URL 접두어 속성 https://tmedi.kr/ (withjoono@gmail.com, 2026-10-21 추가)
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "T메디 - 의대 입시 (수시·정시·해외 의대)",
     description: DESCRIPTION,
-    images: ["/og-image.png?v=2"],
+    images: ["/og-image.png?v=3"],
   },
 }
 
