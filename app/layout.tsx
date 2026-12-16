@@ -87,6 +87,8 @@ export default function RootLayout({
             · data-bottom=93 : /interview/me 휴대폰 화면 아래 고정 버튼 막대(features/interview-system/todo.tsx, 약 73px) + 20.
               막대 높이를 바꾸면 이 값도 함께 고친다. */}
         <Script src="https://www.tskool.kr/consult-widget.js" data-app="medi" data-bottom="93" strategy="afterInteractive" />
+        {/* T스쿨 생태계 홈 버튼(거북스쿨·J스쿨·T스쿨) — 머리말에 스스로 붙는다. Hub docs/context/school-brands.md */}
+        <Script src="https://www.tskool.kr/schools/home-button.js" strategy="afterInteractive" />
       </body>
     </html>
   )
