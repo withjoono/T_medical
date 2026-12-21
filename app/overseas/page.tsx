@@ -28,6 +28,7 @@ import {
   SourceNote,
   FinalCTA,
 } from "../_site/components";
+import { UNIVS as TEUKRYE_UNIVS, YEAR as TEUKRYE_YEAR, fieldCount } from "@/lib/teukrye";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/overseas" },
@@ -110,7 +111,7 @@ const ROUTE_B = [
   },
   {
     title: "재외국민 특별전형 (정원 외)",
-    body: "해외 학교 재학 이력이 자격 요건인 정원 외 전형입니다. 최근 연도 기준 12개 의대가 29명 규모로 모집했습니다. 정원 외 인원은 해당 입학정원의 2%, 모집단위 기준 5%를 넘지 못하도록 제한돼 규모 자체가 작습니다. 12년 특례 등 자격 유형에 따라 지원 가능 대학이 달라집니다.",
+    body: `해외 학교 재학 이력이 자격 요건인 정원 외 전형입니다. ${TEUKRYE_YEAR}학년도에는 의예(의학)과를 특례로 뽑은 대학이 ${fieldCount("의예")}곳, 의치한약수 전체로는 ${TEUKRYE_UNIVS.length}곳이었고, 3년 특례 인원은 대학당 1~3명 수준입니다. 정원 외 인원은 해당 입학정원의 2%, 모집단위 기준 5%를 넘지 못하도록 제한돼 규모 자체가 작습니다. 3년·12년 특례 자격에 따라 지원 가능 대학이 달라집니다 — 아래 '해외고·특례 의치한약수'에서 한눈에 볼 수 있습니다.`,
   },
   {
     title: "해외 학부 후 국내 대학원·연구 트랙",
@@ -252,6 +253,12 @@ export default function OverseasPage() {
         <LinkCards
           items={[
             {
+              href: "/teukrye",
+              icon: Plane,
+              title: "해외고·특례 의치한약수",
+              body: "재외국민 3년·12년 특례와 해외고 졸업생의 의대·치대·약대 전형을 한눈에.",
+            },
+            {
               href: "/susi",
               icon: Layers,
               title: "고3 수시 총정리",
@@ -270,7 +277,7 @@ export default function OverseasPage() {
               body: "국내 진학을 목표로 하는 학생을 위한 장기 관리 프로그램.",
             },
           ]}
-          columns={3}
+          columns={2}
         />
       </PromoSection>
 

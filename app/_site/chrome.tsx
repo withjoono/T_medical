@@ -47,7 +47,15 @@ const NAV_ITEMS: NavItem[] = [
     ],
   },
   { href: "/jungsi", label: "정시" },
-  { href: "/overseas", label: "해외 의대" },
+  {
+    href: "/overseas",
+    label: "해외·특례",
+    // 해외 의대 경유 루트 + 해외고·재외국민 특례 의치한약수(/teukrye → 상세는 T특례 teukrye.kr) — 2026-12-21
+    children: [
+      { href: "/overseas", label: "해외 의대 경유 루트" },
+      { href: "/teukrye", label: "해외고·특례 의치한약수" },
+    ],
+  },
   {
     href: "/ipkyul",
     label: "입시정보",
@@ -123,6 +131,7 @@ const FOOTER_COLUMNS: { heading: string; links: { href: string; label: string }[
         { href: "/ipkyul/yakhak", label: "약학과 입결" },
         { href: "/jungsi", label: "정시 전략" },
         { href: "/overseas", label: "해외 의대 경유 루트" },
+        { href: "/teukrye", label: "해외고·특례 의치한약수" },
       ],
     },
     {
