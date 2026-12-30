@@ -22,6 +22,7 @@
 | 시기 | 밴드 | 파일 |
 |---|---|---|
 | 2026 추석 ~ 10월 연휴 | 추석/10월 연휴 의대 면접반 | `lib/chuseok-class.ts` (밴드는 2026-12-13 메인에서 제거, `/interview/chuseok` 페이지는 남음) |
+| 2026-12-30 ~ 2027-01-07 | 의대 정시(합격예측 · 컨설팅) — 의대반 밴드 위에 하나 더. 1/7 이 지나면 저절로 사라짐 | `app/_site/jungsi-band.tsx` · `lib/jungsi.ts` · `lib/season.ts` `JUNGSI_SEASON_OPEN` |
 | 2026-12 ~ 겨울방학 | 겨울방학 의대반 모집(2028반·2029반 + 1년 관리 미니 로드맵) | `app/_site/season-band.tsx` · `lib/medical-class.ts` |
 
 ## 시즌 스위치 — `lib/season.ts`

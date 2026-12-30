@@ -46,7 +46,16 @@ const NAV_ITEMS: NavItem[] = [
       { href: "/jiyeok-uisa", label: "지역의사 선발전형" },
     ],
   },
-  { href: "/jungsi", label: "정시" },
+  {
+    href: "/jungsi",
+    label: "정시",
+    // 2026-12-30 사용자 요청 — 합격예측은 T정시로 연결, 컨설팅은 의대 전문
+    children: [
+      { href: "/jungsi", label: "의대 정시 한눈에" },
+      { href: "/jungsi/prediction", label: "정시 합격예측" },
+      { href: "/jungsi/consulting", label: "의대 정시 컨설팅" },
+    ],
+  },
   {
     href: "/overseas",
     label: "해외·특례",
@@ -75,6 +84,7 @@ const NAV_ITEMS: NavItem[] = [
     // 관리형 상품 묶음. 첫 줄이 드롭다운의 진입로(부모 label 은 버튼이 된다)
     children: [
       { href: "/uidae-consulting", label: "고1·고2 의대 컨설팅" },
+      { href: "/jungsi/consulting", label: "의대 정시 컨설팅" },
       { href: "/uidae-class", label: "의대·약대·수의대반 모집" },
       // ↓ 의대반 모집의 하위 — 학년별 반
       { href: "/uidae-class/2028", label: "2028반 (현 고2)" },
@@ -113,13 +123,16 @@ const NAV_ITEMS: NavItem[] = [
 const FOOTER_COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
   [
     {
-      heading: "수시",
+      heading: "수시 · 정시",
       links: [
         { href: "/susi", label: "수시 전형 총정리" },
         { href: "/susi/gyogwa", label: "학생부교과전형" },
         { href: "/susi/jonghap", label: "학생부종합전형" },
         { href: "/susi/nonsul", label: "논술전형" },
         { href: "/jiyeok-uisa", label: "지역의사 선발전형" },
+        { href: "/jungsi", label: "의대 정시 한눈에" },
+        { href: "/jungsi/prediction", label: "정시 합격예측" },
+        { href: "/jungsi/consulting", label: "의대 정시 컨설팅" },
       ],
     },
     {
@@ -129,7 +142,6 @@ const FOOTER_COLUMNS: { heading: string; links: { href: string; label: string }[
         { href: "/ipkyul", label: "의치한약수 입시결과" },
         { href: "/ipkyul/uiye", label: "의예과 입결" },
         { href: "/ipkyul/yakhak", label: "약학과 입결" },
-        { href: "/jungsi", label: "정시 전략" },
         { href: "/overseas", label: "해외 의대 경유 루트" },
         { href: "/teukrye", label: "해외고·특례 의치한약수" },
       ],

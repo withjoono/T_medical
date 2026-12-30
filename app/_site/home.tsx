@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BUILT_ON_KST, INTERVIEW_ROWS } from "@/lib/medical-class";
+import { JungsiBand } from "./jungsi-band";
 import { WinterClassBand } from "./season-band";
 import { RemainingInterviewsSection } from "./remaining-interviews";
 import { INTERVIEW_SEASON_OPEN } from "@/lib/season";
@@ -130,8 +131,11 @@ export default function Home() {
         </aside>
       </section>
       <section id="admissions-routes" className="editorial-index" aria-label="진학 프로그램 바로가기">
-        {[{href:"/susi",title:"수시 전략",sub:"학생부교과 · 종합 · 논술"},{href:"/jungsi",title:"정시 설계",sub:"성적 분석 · 지원 조합"},{href:"/interview",title:"면접 & MMI",sub:"대학별 1:1 집중 준비"},{href:"/overseas",title:"해외 의대",sub:"또 하나의 진학 경로"}].map((item,i)=><Link href={item.href} key={item.href}><span className="index-number">0{i+1}</span><div><h2>{item.title}</h2><p>{item.sub}</p></div><ArrowUpRight size={17}/></Link>)}
+        {[{href:"/susi",title:"수시 전략",sub:"학생부교과 · 종합 · 논술"},{href:"/jungsi",title:"의대 정시",sub:"합격예측 · 의대 전문 컨설팅"},{href:"/interview",title:"면접 & MMI",sub:"대학별 1:1 집중 준비"},{href:"/overseas",title:"해외 의대",sub:"또 하나의 진학 경로"}].map((item,i)=><Link href={item.href} key={item.href}><span className="index-number">0{i+1}</span><div><h2>{item.title}</h2><p>{item.sub}</p></div><ArrowUpRight size={17}/></Link>)}
       </section>
+
+      {/* 정시 밴드 — 합격예측(T정시) · 의대 정시 컨설팅. 원서접수가 끝나면 저절로 사라진다(lib/season.ts) */}
+      <JungsiBand />
 
       {/* 시즌 밴드 — 지금은 겨울방학 의대반 모집(2026-12-13 추석/10월 연휴 밴드를 대체). 시즌이 바뀌면 갈아 끼운다. */}
       <WinterClassBand />
@@ -163,8 +167,8 @@ export default function Home() {
             {
               href: "/jungsi",
               icon: Target,
-              title: "정시 전략",
-              body: "수능 100%가 깨진 2027 정시. 영역별 반영 비율과 군별 3장 조합을 설계합니다.",
+              title: "의대 정시",
+              body: "내 점수로 보는 합격예측과 의대 전문 컨설팅. 의대 39곳 군별 지도로 가·나·다 세 장을 설계합니다.",
             },
             {
               href: "/overseas",
