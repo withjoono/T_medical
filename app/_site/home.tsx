@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BUILT_ON_KST, INTERVIEW_ROWS } from "@/lib/medical-class";
 import { WinterClassBand } from "./season-band";
+import { Consulting2028Band } from "./consulting-2028-band";
 import { RemainingInterviewsSection } from "./remaining-interviews";
 import { INTERVIEW_SEASON_OPEN } from "@/lib/season";
 import { AdmissionsCalendar } from "./admissions-calendar";
@@ -133,6 +134,8 @@ export default function Home() {
         {[{href:"/susi",title:"수시 전략",sub:"학생부교과 · 종합 · 논술"},{href:"/jungsi",title:"정시 설계",sub:"성적 분석 · 지원 조합"},{href:"/interview",title:"면접 & MMI",sub:"대학별 1:1 집중 준비"},{href:"/overseas",title:"해외 의대",sub:"또 하나의 진학 경로"}].map((item,i)=><Link href={item.href} key={item.href}><span className="index-number">0{i+1}</span><div><h2>{item.title}</h2><p>{item.sub}</p></div><ArrowUpRight size={17}/></Link>)}
       </section>
 
+      {/* 2028 수시·정시 컨설팅 시작 안내 (2027-01-01) */}
+      <Consulting2028Band />
       {/* 시즌 밴드 — 지금은 겨울방학 의대반 모집(2026-12-13 추석/10월 연휴 밴드를 대체). 시즌이 바뀌면 갈아 끼운다. */}
       <WinterClassBand />
       {/* 남은 의대 면접 · 입시 캘린더 — 시즌 중에만(lib/season.ts). 2026-12-13 시즌 종료로 꺼 둠 */}

@@ -75,6 +75,7 @@ const NAV_ITEMS: NavItem[] = [
     // 관리형 상품 묶음. 첫 줄이 드롭다운의 진입로(부모 label 은 버튼이 된다)
     children: [
       { href: "/uidae-consulting", label: "고1·고2 의대 컨설팅" },
+      { href: "/consulting-2028", label: "2028 수시·정시 컨설팅" },
       { href: "/uidae-class", label: "의대·약대·수의대반 모집" },
       // ↓ 의대반 모집의 하위 — 학년별 반
       { href: "/uidae-class/2028", label: "2028반 (현 고2)" },
@@ -138,6 +139,7 @@ const FOOTER_COLUMNS: { heading: string; links: { href: string; label: string }[
       heading: "수업 · 자료",
       links: [
         { href: "/ipkyul", label: "입시결과" },
+        { href: "/consulting-2028", label: "2028 수시·정시 컨설팅" },
         { href: "/uidae-consulting", label: "고1·고2 의대 컨설팅" },
         { href: "/uidae-class", label: "의대·약대·수의대반 모집" },
         { href: "/uidae-class/2028", label: "2028 의대반 (현 고2)" },

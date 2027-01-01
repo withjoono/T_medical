@@ -27,6 +27,7 @@ import {
 import { JsonLdAll } from "@/components/json-ld";
 import { breadcrumb } from "@/lib/jsonld";
 import { UIDAE_CONSULTING_PATH } from "@/lib/consulting";
+import { CONSULTING_2028_PATH, CONSULTING_2028_PRICE } from "@/lib/consulting-2028";
 import { PhaseStrip, SemesterBar, SixPlusOne } from "../_infographics";
 
 /** =========================================================================
@@ -185,6 +186,7 @@ export default function Class2028Page() {
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <InkButton href="/winter-planner" label="방학 계획 짜는 방식" />
           <InkButton href={UIDAE_CONSULTING_PATH} label="컨설팅 구성 · 비용" />
+          <InkButton href={CONSULTING_2028_PATH} label={`2028 수시·정시 컨설팅 ${CONSULTING_2028_PRICE}`} />
         </div>
       </PromoSection>
 

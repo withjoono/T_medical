@@ -13,6 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import {
+  InkButton,
   PromoHero,
   PromoSection,
   FeatureGrid,
@@ -244,6 +245,9 @@ export default function SusiHubPage() {
         tone="muted"
       >
         <CheckList items={CONSULTING} />
+        <div className="mt-10 text-center">
+          <InkButton href="/consulting-2028" label="2028 의대 수시 컨설팅 구성 · 비용 보기" />
+        </div>
         <div className="mt-10">
           <NoteBox
             title="상담 전에 준비하면 좋은 자료"
