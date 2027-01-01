@@ -9,3 +9,10 @@ export function HideAfter({ until, children }: { until: string; children: ReactN
   useEffect(() => setGone(Date.now() >= Date.parse(until)), [until]);
   return gone ? null : <>{children}</>;
 }
+
+/** 정해진 시각이 지나면 나타난다 — HideAfter 의 짝. 서버 HTML 에는 들어가지 않는다. */
+export function ShowAfter({ from, children }: { from: string; children: ReactNode }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => setOn(Date.now() >= Date.parse(from)), [from]);
+  return on ? <>{children}</> : null;
+}

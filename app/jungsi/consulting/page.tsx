@@ -30,11 +30,16 @@ import {
   SourceNote,
 } from "../../_site/components";
 import { ExtraMatrix, QnaList } from "../../_site/jungsi-infographics";
+import { LiveRateTogether } from "../../_site/live-rate-together";
+import { HideAfter, ShowAfter } from "../../_site/hide-after";
+import { JungsiClosedNotice } from "../../_site/jungsi-closed";
 import { JsonLdAll } from "@/components/json-ld";
+import { CONSULTING_2028_PATH } from "@/lib/consulting-2028";
 import { SITE_URL, abs, breadcrumb, faqPage } from "@/lib/jsonld";
 import {
   APPLY_LABEL,
   EXTRA_ROWS,
+  JUNGSI_BAND_UNTIL,
   JUNGSI_CONSULT,
   JUNGSI_CONSULTING_PATH,
   JUNGSI_CONSULT_PRICE_LINE,
@@ -141,7 +146,7 @@ const FLOW = [
     stage: "원서접수",
     title: "마지막 날까지 세 장을 다시 맞춥니다",
     meta: `${FULL_PRICE} 상품`,
-    body: `${APPLY_LABEL} 동안 ${counselor}이 ${phoneHours} 전화를 직접 받습니다. 경쟁률이 움직이면 통화로 카드를 바꿉니다.`,
+    body: `${APPLY_LABEL} 동안 ${counselor}이 ${phoneHours} 전화를 직접 받습니다. T정시 실시간 경쟁률을 같이 보면서 통화로 카드를 바꿉니다.`,
   },
 ];
 
@@ -260,6 +265,7 @@ export default function JungsiConsultingPage() {
         ]}
       />
 
+      <JungsiClosedNotice />
       <PromoHero
         badge="2027학년도 정시 · 의대 전문"
         title="의대 정시 컨설팅,"
@@ -300,6 +306,8 @@ export default function JungsiConsultingPage() {
         <FeatureGrid items={POINTS} columns={3} />
       </PromoSection>
 
+      {/* 진행 순서와 가격은 2027 원서접수까지 파는 상품이다 — 1/8 0시부터 저절로 사라진다 */}
+      <HideAfter until={JUNGSI_BAND_UNTIL}>
       <PromoSection
         eyebrow="PROCESS"
         EyebrowIcon={Compass}
@@ -309,6 +317,15 @@ export default function JungsiConsultingPage() {
         <div className="[&>ol]:ml-4 [&>ol]:mr-0">
           <RouteTimeline steps={FLOW} />
         </div>
+      </PromoSection>
+
+      <PromoSection
+        eyebrow="LIVE"
+        EyebrowIcon={PhoneCall}
+        title="접수 기간에는 같은 화면을 보며 통화합니다"
+        subtitle={`${FULL_PRICE} 상품을 신청한 학생은 모두 T정시의 실시간 경쟁률과 예상 최종 경쟁률을 함께 봅니다.`}
+      >
+        <LiveRateTogether />
       </PromoSection>
 
       <div id="price" className="scroll-mt-32">
@@ -325,6 +342,7 @@ export default function JungsiConsultingPage() {
           </div>
         </PromoSection>
       </div>
+      </HideAfter>
 
       <PromoSection eyebrow="WHO" EyebrowIcon={UserCheck} title={`상담은 ${counselor}이 직접 합니다`}>
         <div className="max-w-4xl border-l-[3px] border-jade-600 bg-jade-50 px-7 py-7 sm:px-9">
@@ -335,9 +353,11 @@ export default function JungsiConsultingPage() {
         </div>
       </PromoSection>
 
-      <PromoSection eyebrow="FAQ" EyebrowIcon={CircleHelp} title="자주 묻는 질문" tone="muted">
-        <QnaList items={FAQ} />
-      </PromoSection>
+      <HideAfter until={JUNGSI_BAND_UNTIL}>
+        <PromoSection eyebrow="FAQ" EyebrowIcon={CircleHelp} title="자주 묻는 질문" tone="muted">
+          <QnaList items={FAQ} />
+        </PromoSection>
+      </HideAfter>
 
       <PromoSection eyebrow="MORE" EyebrowIcon={Compass} title="함께 보기">
         <LinkCards
@@ -373,13 +393,24 @@ export default function JungsiConsultingPage() {
         ]}
       />
 
-      <FinalCTA
-        title="원서는 나흘, 세 장입니다"
-        body="성적표와 마음에 둔 의대를 알려 주세요. 어디서부터 볼지 함께 정리합니다."
-        Icon={Stethoscope}
-        primaryHref="#contact"
-        primaryLabel="상담 신청하기"
-      />
+      <HideAfter until={JUNGSI_BAND_UNTIL}>
+        <FinalCTA
+          title="원서는 나흘, 세 장입니다"
+          body="성적표와 마음에 둔 의대를 알려 주세요. 어디서부터 볼지 함께 정리합니다."
+          Icon={Stethoscope}
+          primaryHref="#contact"
+          primaryLabel="상담 신청하기"
+        />
+      </HideAfter>
+      <ShowAfter from={JUNGSI_BAND_UNTIL}>
+        <FinalCTA
+          title="다음 정시는 지금부터입니다"
+          body="2028학년도 의대를 준비한다면 상담을 원서철까지 미루지 마세요."
+          Icon={Stethoscope}
+          primaryHref={CONSULTING_2028_PATH}
+          primaryLabel="2028 의대 컨설팅 보기"
+        />
+      </ShowAfter>
     </>
   );
 }

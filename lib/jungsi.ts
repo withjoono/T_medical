@@ -24,6 +24,9 @@ export const TJUNGSI_HOST = "https://tjungsi.kr";
 /** T정시 경로 → 절대 주소. 주소를 바꾸면 여기 링크가 깨진다(docs/context/scope-boundaries.md) */
 export const tj = (path = "/") => `${TJUNGSI_HOST}${path}`;
 
+/** 접수 기간 긴급 상담에서 함께 보는 화면 — 로그인 없이 열린다(2027-01-01 확인) */
+export const TJUNGSI_RATE_URL = tj("/jungsi/competition-rate");
+
 /** T정시의 의약학 계열별 정시 입결 페이지 (2026-12-30 전부 열리는 것 확인) */
 export const TJUNGSI_FIELDS = [
   { label: "의예과", path: "/promo/major/medicine" },

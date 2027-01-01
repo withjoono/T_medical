@@ -41,13 +41,16 @@ const groups: HeaderGroup[] = [
 type Item = {
   href: string;
   label: string;
-  children?: { href: string; label: string; group?: string }[];
+  children?: { href: string; label: string; group?: string; until?: string }[];
 };
 export function MediHeader({ items }: { items: Item[] }) {
   const pathname = usePathname();
   const { user, isAuthenticated, isLoading, logout } = useAuth();
   const [loginUrl, setLoginUrl] = useState(`${HUB_URL}/auth/login?redirect=${encodeURIComponent("https://tmedi.kr/")}`);
   useEffect(() => { setLoginUrl(getLoginUrl(pathname)); }, [pathname]);
+  // 시즌이 지난 메뉴(until)는 브라우저 시각으로 뺀다 — 다시 배포하지 않아도 된다
+  const [now, setNow] = useState(0);
+  useEffect(() => setNow(Date.now()), []);
   // children 이 있으면 공유 헤더가 드롭다운으로 그린다(NavMenu). group 은 그 안의 소제목이다.
   // ⚠️ 드롭다운이 되면 부모는 버튼이라 이동하지 않는다 — chrome.tsx 의 children 첫 줄에
   //    반드시 '전체' 링크를 둘 것.
@@ -60,7 +63,7 @@ export function MediHeader({ items }: { items: Item[] }) {
       match: "prefix" as const,
       ...(item.children?.length
         ? {
-            children: item.children.map((c) => ({
+            children: item.children.filter((c) => !c.until || now < Date.parse(c.until)).map((c) => ({
               href: c.href,
               label: c.label,
               group: c.group,

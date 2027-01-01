@@ -25,6 +25,7 @@ import {
   SourceNote,
 } from "../../_site/components";
 import { OutLink, QnaList, RealRateBars } from "../../_site/jungsi-infographics";
+import { JungsiClosedNotice } from "../../_site/jungsi-closed";
 import { JsonLdAll } from "@/components/json-ld";
 import { breadcrumb, faqPage } from "@/lib/jsonld";
 import {
@@ -140,6 +141,7 @@ export default function JungsiPredictionPage() {
         ]}
       />
 
+      <JungsiClosedNotice />
       <PromoHero
         badge="정시 합격예측 · T정시 연결"
         title="내 점수로 갈 수 있는"
@@ -244,7 +246,7 @@ export default function JungsiPredictionPage() {
               "예상컷은 작년 합격선으로 추정한 값입니다. 합격을 보장하지 않습니다.",
               `의대는 합격선이 촘촘합니다. 상위 5% 안 모집단위에서 다음 해 합격선이 작년의 20% 안에 들어온 비율은 ${TOP.within20}%였습니다. 범위로 보세요.`,
               "수시에서 넘어오는 인원이 원서접수 직전에 더해집니다. 인원이 적은 의대일수록 영향이 큽니다.",
-              `원서접수는 ${APPLY_LABEL}입니다. 대학마다 마감 시각이 다르니 요강을 확인하세요.`,
+              `2027학년도 원서접수는 ${APPLY_LABEL}입니다. 대학마다 마감 시각이 다르니 요강을 확인하세요.`,
             ]}
           />
         </div>

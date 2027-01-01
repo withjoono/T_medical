@@ -26,12 +26,15 @@ import {
   FinalCTA,
 } from "../_site/components";
 import { GunMap, JungsiSchedule, JungsiServices } from "../_site/jungsi-infographics";
+import { HideAfter } from "../_site/hide-after";
+import { JungsiClosedNotice } from "../_site/jungsi-closed";
 import { JsonLdAll } from "@/components/json-ld";
 import { article, breadcrumb } from "@/lib/jsonld";
 import {
   APPLY_LABEL,
   IWOL_2026,
   JUNGSI_AS_OF,
+  JUNGSI_BAND_UNTIL,
   JUNGSI_CONSULTING_PATH,
   JUNGSI_PATH,
   JUNGSI_PREDICTION_PATH,
@@ -168,6 +171,7 @@ export default function JungsiPage() {
         ]}
       />
 
+      <JungsiClosedNotice />
       <PromoHero
         badge="정시 · 2027학년도"
         title="의대 정시,"
@@ -185,14 +189,16 @@ export default function JungsiPage() {
         ]}
       />
 
-      <PromoSection
-        eyebrow="SERVICE"
-        EyebrowIcon={Target}
-        title="지금 필요한 것부터 고르세요"
-        subtitle="혼자 숫자로 따져 보려면 합격예측, 사람과 함께 결정하려면 컨설팅입니다."
-      >
-        <JungsiServices />
-      </PromoSection>
+      <HideAfter until={JUNGSI_BAND_UNTIL}>
+        <PromoSection
+          eyebrow="SERVICE"
+          EyebrowIcon={Target}
+          title="지금 필요한 것부터 고르세요"
+          subtitle="혼자 숫자로 따져 보려면 합격예측, 사람과 함께 결정하려면 컨설팅입니다."
+        >
+          <JungsiServices />
+        </PromoSection>
+      </HideAfter>
 
       <PromoSection
         eyebrow="SCHEDULE"
@@ -306,13 +312,15 @@ export default function JungsiPage() {
         ]}
       />
 
-      <FinalCTA
-        title="같은 점수로 갈 수 있는 의대는 대학마다 다릅니다"
-        body="합격예측으로 후보를 좁힌 뒤, 군별 세 장은 의대 전문 컨설팅에서 함께 정합니다."
-        Icon={Target}
-        primaryHref={JUNGSI_CONSULTING_PATH}
-        primaryLabel="의대 정시 컨설팅 보기"
-      />
+      <HideAfter until={JUNGSI_BAND_UNTIL}>
+        <FinalCTA
+          title="같은 점수로 갈 수 있는 의대는 대학마다 다릅니다"
+          body="합격예측으로 후보를 좁힌 뒤, 군별 세 장은 의대 전문 컨설팅에서 함께 정합니다."
+          Icon={Target}
+          primaryHref={JUNGSI_CONSULTING_PATH}
+          primaryLabel="의대 정시 컨설팅 보기"
+        />
+      </HideAfter>
     </>
   );
 }

@@ -1,7 +1,10 @@
 import { Footer } from "@/components/footer";
-import { CONTACT_PHONE, CONTACT_TEL } from "@/lib/contact";
+import { CONTACT_KAKAO, CONTACT_PHONE, CONTACT_TEL } from "@/lib/contact";
 import Link from "next/link";
 import { MediHeader } from "./medi-header";
+import { KakaoFloat, KakaoLink } from "./kakao-button";
+import { HideAfter } from "./hide-after";
+import { JUNGSI_BAND_UNTIL } from "@/lib/jungsi";
 import { Phone, Mail, LucideIcon } from "lucide-react";
 
 /** 상단 네비 = 사이트맵. 새 페이지를 추가하면 여기에도 등록한다.
@@ -17,7 +20,8 @@ import { Phone, Mail, LucideIcon } from "lucide-react";
  *
  *  icon 은 풋터/모바일 보조 표기에만 쓰고 상단 네비에서는 렌더하지 않는다.
  *  (아이콘이 늘어선 네비는 대시보드처럼 보인다 — 활자만으로 위계를 만든다) */
-type NavChild = { href: string; label: string; group?: string };
+/** until — 이 시각이 지나면 메뉴에서 저절로 빠진다(시즌 상품). 다음 시즌 날짜를 넣으면 다시 나온다 */
+type NavChild = { href: string; label: string; group?: string; until?: string };
 type NavItem = {
   href: string;
   label: string;
@@ -54,7 +58,7 @@ const NAV_ITEMS: NavItem[] = [
     children: [
       { href: "/jungsi", label: "의대 정시 한눈에" },
       { href: "/jungsi/prediction", label: "정시 합격예측" },
-      { href: "/jungsi/consulting", label: "의대 정시 컨설팅" },
+      { href: "/jungsi/consulting", label: "의대 정시 컨설팅", until: JUNGSI_BAND_UNTIL },
     ],
   },
   {
@@ -85,7 +89,7 @@ const NAV_ITEMS: NavItem[] = [
     // 관리형 상품 묶음. 첫 줄이 드롭다운의 진입로(부모 label 은 버튼이 된다)
     children: [
       { href: "/uidae-consulting", label: "고1·고2 의대 컨설팅" },
-      { href: "/jungsi/consulting", label: "의대 정시 컨설팅" },
+      { href: "/jungsi/consulting", label: "의대 정시 컨설팅", until: JUNGSI_BAND_UNTIL },
       { href: "/consulting-2028", label: "2028 수시·정시 컨설팅" },
       { href: "/uidae-class", label: "의대·약대·수의대반 모집" },
       // ↓ 의대반 모집의 하위 — 학년별 반
@@ -123,7 +127,7 @@ const NAV_ITEMS: NavItem[] = [
 
 /** 풋터 사이트맵 — 홈 제외, 주제별 3열로 묶는다.
  *  URL 표준(Hub/docs/url-standard.md): 공개 콘텐츠는 전부 최상위 경로다. */
-const FOOTER_COLUMNS: { heading: string; links: { href: string; label: string }[] }[] =
+const FOOTER_COLUMNS: { heading: string; links: { href: string; label: string; until?: string }[] }[] =
   [
     {
       heading: "수시 · 정시",
@@ -136,7 +140,7 @@ const FOOTER_COLUMNS: { heading: string; links: { href: string; label: string }[
         { href: "/jiyeok-uisa", label: "지역의사 선발전형" },
         { href: "/jungsi", label: "의대 정시 한눈에" },
         { href: "/jungsi/prediction", label: "정시 합격예측" },
-        { href: "/jungsi/consulting", label: "의대 정시 컨설팅" },
+        { href: "/jungsi/consulting", label: "의대 정시 컨설팅", until: JUNGSI_BAND_UNTIL },
       ],
     },
     {
@@ -202,27 +206,31 @@ export function SiteChrome({
         <div className="mx-auto max-w-6xl">
           <div className="contact-intro">
             <div>
-              <span className="eyebrow text-brass-600">LET’S TALK ABOUT YOUR NEXT CHAPTER</span>
-              <h2>당신의 가능성에서<br />상담을 시작합니다.</h2>
-              <p>목표 계열과 지금의 고민을 들려주세요.<br />어디서부터 준비할지 함께 정리하겠습니다.</p>
+              <h2>학년, 최근 성적, 목표 계열<br />세 가지만 알려 주세요.</h2>
+              <p>지금 필요한 것이 반 수업인지, 수시 컨설팅인지, 면접인지부터 말씀드립니다.</p>
+              <KakaoLink className="mt-6" />
             </div>
             <a href={CONTACT_TEL} aria-label={`${CONTACT_PHONE} 전화 상담`}><Phone size={22} strokeWidth={1.25} />{CONTACT_PHONE}</a>
           </div>
           <nav aria-label="의약학 안내" className="grid gap-8 sm:grid-cols-3">
             {FOOTER_COLUMNS.map((column) => <div key={column.heading}>
               <h2 className="font-semibold">{column.heading}</h2>
-              <ul className="mt-3 space-y-2 text-sm">{column.links.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul>
+              <ul className="mt-3 space-y-2 text-sm">{column.links.map((link) => {
+                const li = <li key={link.href}><Link href={link.href}>{link.label}</Link></li>;
+                return link.until ? <HideAfter key={link.href} until={link.until}>{li}</HideAfter> : li;
+              })}</ul>
             </div>)}
           </nav>
           <div className="mt-8 flex flex-wrap items-center gap-6 border-t pt-6 text-sm">
             <h2 className="font-semibold">상담 문의</h2>
-            <a href="https://pf.kakao.com/_ylyNX/chat" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2">카카오톡 상담</a>
+            <a href={CONTACT_KAKAO} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2">카카오톡 상담</a>
             <a href={CONTACT_TEL} className="inline-flex items-center gap-2"><Phone className="h-4 w-4" />{CONTACT_PHONE}</a>
             <a href="mailto:withjuno@naver.com" className="inline-flex items-center gap-2"><Mail className="h-4 w-4" />withjuno@naver.com</a>
           </div>
         </div>
       </section>
       <Footer />
+      <KakaoFloat />
     </div>
     </>
   );

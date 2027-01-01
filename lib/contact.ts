@@ -1,6 +1,8 @@
 /** 상담 연락처 SSOT — 풋터(app/_site/chrome.tsx)와 대학 페이지 수업 섹션이 함께 쓴다. */
 export const CONTACT_PHONE = "010-2518-7139";
 export const CONTACT_TEL = `tel:${CONTACT_PHONE}`;
+/** T메디 카카오톡 채널 1:1 채팅 — 풋터, 떠 있는 버튼(app/_site/kakao-button.tsx)이 함께 쓴다 */
+export const CONTACT_KAKAO = "https://pf.kakao.com/_ylyNX/chat";
 
 /** 상담 버튼이 가리키는 풋터 연락처 앵커. 이 주소로 가는 링크는 모두 「상담 요청」 버튼으로 본다. */
 export const CONTACT_HREF = "#contact";
