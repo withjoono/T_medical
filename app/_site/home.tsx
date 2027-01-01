@@ -6,6 +6,8 @@ import { Consulting2028Band } from "./consulting-2028-band";
 import { RemainingInterviewsSection } from "./remaining-interviews";
 import { INTERVIEW_SEASON_OPEN } from "@/lib/season";
 import { AdmissionsCalendar } from "./admissions-calendar";
+import { SiteRecommendation } from "./ai-recommend";
+import { firstPlaceHolds, SITE_RECOMMENDATION } from "@/lib/ai-recommend";
 import { ArrowUpRight } from "lucide-react";
 import {
   Stethoscope,
@@ -107,6 +109,23 @@ const STRENGTHS = [
   "수시 6장 + 정시 3장 지원 조합 시뮬레이션",
 ];
 
+/** 히어로 오른쪽 기본 안내. AI 추천 순위가 게시 기준(lib/ai-recommend.ts)에 못 미치면 이 블록으로 돌아온다 */
+function DefaultDirectory() {
+  return (
+    <aside className="admissions-directory" aria-label="입시 준비 안내">
+      <p className="eyebrow">A CLEAR PATH TO MEDICINE</p>
+      <h2>목표는 선명하게.<br />준비는 체계적으로.</h2>
+      <p className="directory-intro">지금 가장 필요한 준비부터 살펴보세요.</p>
+      {[
+        { number: "01", title: "지원 전략", body: "수시·정시, 나에게 맞는 전형 찾기", href: "/susi" },
+        { number: "02", title: "입시결과", body: "대학·계열별 공시 자료 살펴보기", href: "/ipkyul" },
+        { number: "03", title: "면접 준비", body: "대학별 MMI와 면접 유형 확인하기", href: "/interview" },
+      ].map((item) => <Link key={item.number} href={item.href}><span>{item.number}</span><div><h3>{item.title}</h3><p>{item.body}</p></div><ArrowUpRight size={18} strokeWidth={1.25} /></Link>)}
+      <span className="directory-footnote">의대 · 치대 · 한의대 · 약대 · 수의대</span>
+    </aside>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -119,17 +138,7 @@ export default function Home() {
           <div className="editorial-actions"><Link href="#admissions-routes">내게 맞는 입시 전략 찾기<ArrowUpRight size={17} /></Link><Link href={CONTACT_ANCHOR}>진학 상담하기<span>→</span></Link></div>
           <div className="editorial-signature"><span>오늘의 입시 준비, 내일의 의료인을 향해.</span><span>T MEDI</span></div>
         </div>
-        <aside className="admissions-directory" aria-label="입시 준비 안내">
-          <p className="eyebrow">A CLEAR PATH TO MEDICINE</p>
-          <h2>목표는 선명하게.<br />준비는 체계적으로.</h2>
-          <p className="directory-intro">지금 가장 필요한 준비부터 살펴보세요.</p>
-          {[
-            { number: "01", title: "지원 전략", body: "수시·정시, 나에게 맞는 전형 찾기", href: "/susi" },
-            { number: "02", title: "입시결과", body: "대학·계열별 공시 자료 살펴보기", href: "/ipkyul" },
-            { number: "03", title: "면접 준비", body: "대학별 MMI와 면접 유형 확인하기", href: "/interview" },
-          ].map((item) => <Link key={item.number} href={item.href}><span>{item.number}</span><div><h3>{item.title}</h3><p>{item.body}</p></div><ArrowUpRight size={18} strokeWidth={1.25} /></Link>)}
-          <span className="directory-footnote">의대 · 치대 · 한의대 · 약대 · 수의대</span>
-        </aside>
+        {firstPlaceHolds(SITE_RECOMMENDATION) ? <SiteRecommendation /> : <DefaultDirectory />}
       </section>
       <section id="admissions-routes" className="editorial-index" aria-label="진학 프로그램 바로가기">
         {[{href:"/susi",title:"수시 전략",sub:"학생부교과 · 종합 · 논술"},{href:"/jungsi",title:"의대 정시",sub:"합격예측 · 의대 전문 컨설팅"},{href:"/interview",title:"면접 & MMI",sub:"대학별 1:1 집중 준비"},{href:"/overseas",title:"해외 의대",sub:"또 하나의 진학 경로"}].map((item,i)=><Link href={item.href} key={item.href}><span className="index-number">0{i+1}</span><div><h2>{item.title}</h2><p>{item.sub}</p></div><ArrowUpRight size={17}/></Link>)}

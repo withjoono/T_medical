@@ -55,6 +55,24 @@ export function website() {
   };
 }
 
+/* ---------------------------------------------------------------- 선생님 */
+
+/** 강사 — /teachers 화면에 보이는 값만 넣는다.
+ *  학력은 재학 중인 분이 있어 alumniOf(졸업) 로 쓰지 않고 description 에 그대로 옮긴다. */
+export function person(t: { id: string; name: string; role: string; credential: string; photo?: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${SITE_URL}/teachers#${t.id}`,
+    name: t.name,
+    jobTitle: `면접 강사 · ${t.role}`,
+    description: t.credential,
+    ...(t.photo ? { image: abs(t.photo) } : {}),
+    url: abs("/teachers"),
+    worksFor: { "@id": `${SITE_URL}/#organization` },
+  };
+}
+
 /* ------------------------------------------------------------ 빵부스러기 */
 
 export type Crumb = { name: string; path: string };

@@ -27,13 +27,14 @@ export const metadata: Metadata = {
     ],
     apple: "/logo.png?v=3",
   },
-  // URL 공유 시(카톡·슬랙 등) 뜨는 미리보기
+  // URL 공유 시(카톡·슬랙 등) 뜨는 미리보기.
+  // ⚠️ 여기에 title·description 을 적지 않는다. 적으면 openGraph 를 따로 두지 않은 모든 페이지가
+  //    홈의 제목으로 공유된다(2026-12-28 까지 그랬다). 비워 두면 Next 가 각 페이지의 title·description 을 쓴다.
+  //    url 의 "./" 는 각 페이지의 주소로 풀린다. 홈의 공유 문구는 app/page.tsx 에 있다.
   openGraph: {
     type: "website",
     siteName: "T메디",
-    title: "T메디 - 의대 입시 (수시·정시·해외 의대)",
-    description: DESCRIPTION,
-    url: SITE_URL,
+    url: "./",
     locale: "ko_KR",
     images: [{ url: "/og-image.png?v=3", width: 1200, height: 630, alt: "T메디" }],
   },
@@ -45,8 +46,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "T메디 - 의대 입시 (수시·정시·해외 의대)",
-    description: DESCRIPTION,
     images: ["/og-image.png?v=3"],
   },
 }

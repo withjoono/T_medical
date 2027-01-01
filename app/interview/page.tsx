@@ -303,11 +303,16 @@ export default function InterviewHubPage() {
         subtitle="의대 면접은 의료전문인 류지연·이세인 선생님이 맡고, 제시문 면접은 과목 특성상 박은우 선생님이 따로 맡습니다. 대학별 담당은 각 대학 페이지에 있습니다."
         tone="muted"
       >
-        {/* 약력(detailed)은 이 페이지와 수업 팝업에서만 펼친다 — 대학 페이지에 깔면 본문 중복이 된다 */}
+        {/* 약력(detailed)은 이 페이지·/teachers·수업 팝업에서만 펼친다 — 대학 페이지에 깔면 본문 중복이 된다 */}
         <TeacherCards
           teachers={[...UNIV_TEACHER_GROUPS.uidae, ...UNIV_TEACHER_GROUPS.jesimun]}
           detailed
         />
+        <p className="mt-8 text-center">
+          <Link href="/teachers" className="inline-flex min-h-10 items-center text-[14px] font-semibold text-jade-700 hover:underline">
+            면접 형식별 담당 선생님 보기
+          </Link>
+        </p>
       </PromoSection>
 
       <PromoSection eyebrow="MORE" EyebrowIcon={MessagesSquare} title="함께 보기">
