@@ -7,6 +7,7 @@
 | 파일 | 언제 읽나 |
 |---|---|
 | [`business-decisions.md`](business-decisions.md) | 수업 절차·가격·강사 배정·AI 모의면접 범위를 건드릴 때, 상품 문구를 쓸 때 |
+| [`ai-recommend.md`](ai-recommend.md) | 홈·AI 모의면접의 「AI에게 물었습니다」 순위를 갱신하거나 내릴 때, AI 추천을 광고 문구에 쓰려 할 때 |
 | [`interview-2session-curriculum.md`](interview-2session-curriculum.md) | 선생님 2회 + AI 구조의 화면·문구·기능을 설계할 때 |
 | [`data-rules.md`](data-rules.md) | 입결·요강·면접 데이터를 추가·수정할 때 (실측만, 원천 위치, 필터, 분류 두 축) |
 | [`uiye-db-cleanup.md`](uiye-db-cleanup.md) | `lib/ipkyul/uiye.ts` 전형 행을 정리할 때 |

@@ -25,6 +25,7 @@ import {
   SourceNote,
 } from "../_site/components";
 import { ClassCtaBand } from "./_interview";
+import { MmiClassCheck } from "./_class-check";
 import { FactList } from "../univ/_univ";
 import { AlsoUnivs, TypeUnivTable } from "./_interview";
 import {
@@ -36,7 +37,8 @@ import {
   type InterviewTypeKey,
 } from "@/lib/interview-types";
 import { JsonLdAll } from "@/components/json-ld";
-import { article, breadcrumb } from "@/lib/jsonld";
+import { article, breadcrumb, course } from "@/lib/jsonld";
+import { TUITION } from "@/lib/mmi-schedule";
 
 /** 유형 3개 페이지가 공유하는 본문. 페이지 파일은 metadata 와 이 호출만 갖는다. */
 
@@ -81,6 +83,19 @@ export function InterviewTypePage({ typeKey }: { typeKey: InterviewTypeKey }) {
             headline: type.metaTitle,
             description: type.metaDescription,
           }),
+          // 가격은 MmiClassCheck 에 실제로 보인다(jsonld.ts 규칙)
+          ...(typeKey === "mmi"
+            ? [
+                course({
+                  path: type.href,
+                  name: "의대 MMI 면접 1:1 수업",
+                  description: "AI 모의면접을 먼저 보고 그 기록으로 선생님이 1:1 줌 수업을 합니다.",
+                  price: TUITION.perSession,
+                  packPrice: TUITION.pack.price,
+                  packSessions: TUITION.pack.sessions,
+                }),
+              ]
+            : []),
         ]}
       />
       <PromoHero
@@ -217,6 +232,9 @@ export function InterviewTypePage({ typeKey }: { typeKey: InterviewTypeKey }) {
           />
         </PromoSection>
       )}
+
+      {/* 누가·어떻게·얼마에 — MMI 페이지에만. 세 유형에 같은 본문을 깔지 않는다 */}
+      {typeKey === "mmi" && <MmiClassCheck />}
 
       <ClassCtaBand typeName={type.name} />
 

@@ -3,6 +3,7 @@ import { Camera, Eye, Mic, ShieldCheck } from "lucide-react";
 import { NoteBox, PromoHero, PromoSection } from "../../_site/components";
 import { JsonLdAll } from "@/components/json-ld";
 import { breadcrumb } from "@/lib/jsonld";
+import { SimRecommendationBand } from "../../_site/ai-recommend";
 import { AiTabs } from "./_ai-tabs";
 import { TwoPaths } from "./_two-paths";
 import { setIndex } from "@/lib/interview-sets";
@@ -51,6 +52,7 @@ export default function Page() {
           { icon: ShieldCheck, label: "영상은 기기 안에서만" },
         ]}
       />
+      <SimRecommendationBand />
       <PromoSection
         eyebrow="AI 모의면접"
         title="두 가지로 연습하세요"

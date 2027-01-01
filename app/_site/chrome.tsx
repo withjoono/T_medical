@@ -97,6 +97,7 @@ const NAV_ITEMS: NavItem[] = [
       { href: "/interview/hanuidae", label: "한의대 면접" },
       { href: "/interview/yakdae", label: "약대 면접" },
       { href: "/interview/suuidae", label: "수의대 면접" },
+      { href: "/teachers", label: "면접 강사진" },
       { href: "/interview/chuseok", label: "추석/10월 연휴 면접", group: "시즌 특강" },
       { href: "/interview/ai", label: "AI 모의면접", group: "혼자 연습" },
       // 면접 시스템(수시앱에서 가져옴) — 로그인 학생 화면. 검색에는 내지 않는다(noindex)
@@ -144,6 +145,7 @@ const FOOTER_COLUMNS: { heading: string; links: { href: string; label: string }[
         { href: "/uidae-class/2029", label: "2029 의대반 (현 고1)" },
         { href: "/winter-planner", label: "겨울방학 플래너" },
         { href: "/interview", label: "의약학 면접 수업 안내" },
+        { href: "/teachers", label: "면접 강사진" },
         { href: "/interview/uidae", label: "의대 면접 대비" },
         { href: "/interview/mmi", label: "MMI 면접 대비" },
         { href: "/interview/injeokseong", label: "인·적성 면접 대비" },
