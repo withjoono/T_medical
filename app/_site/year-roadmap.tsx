@@ -68,7 +68,7 @@ export const ROADMAP_STAGES: Stage[] = [
     body: "수능 뒤에 남은 의대 면접을 마무리하고, 수능 성적으로 정시 지원을 설계합니다.",
     programs: [
       { label: "남은 의대 면접 대비", href: "/interview/uidae" },
-      { label: "정시 컨설팅", href: "/jungsi" },
+      { label: "정시 컨설팅", href: "/jungsi/consulting" },
     ],
   },
 ];

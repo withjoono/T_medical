@@ -10,3 +10,8 @@
  *    다음 시즌: 새 학년도 일정을 lib/mmi-schedule.ts 등에 넣은 뒤 true.
  *  ========================================================================= */
 export const INTERVIEW_SEASON_OPEN: boolean = false;
+
+/** 메인 정시 밴드(정시 합격예측 · 의대 정시 컨설팅)를 띄우는가 — 2026-12-30 켬.
+ *  켜져 있어도 원서접수 마지막 날(lib/jungsi.ts JUNGSI_BAND_UNTIL)이 지나면 브라우저에서 저절로 사라진다.
+ *  다음 시즌: lib/jungsi.ts 의 일정·군별 인원·가격을 새 학년도로 고친 뒤 켠다. */
+export const JUNGSI_SEASON_OPEN: boolean = true;
