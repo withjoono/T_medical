@@ -28,6 +28,9 @@ import { JsonLdAll } from "@/components/json-ld";
 import { breadcrumb } from "@/lib/jsonld";
 import { UIDAE_CONSULTING_PATH } from "@/lib/consulting";
 import { PhaseStrip, SemesterBar, SixPlusOne } from "../_infographics";
+import { NATIONAL as HAKJONG, SNU_JIGYUN } from "@/lib/hakjong-2028";
+
+const HAKJONG_PATH = "/susi/jonghap/2028";
 
 /** =========================================================================
  *  2028반 (현 고2 · 예비 고3) — 의대반 모집(/uidae-class)의 하위 페이지 (2026-12-01 사용자)
@@ -185,6 +188,31 @@ export default function Class2028Page() {
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <InkButton href="/winter-planner" label="방학 계획 짜는 방식" />
           <InkButton href={UIDAE_CONSULTING_PATH} label="컨설팅 구성 · 비용" />
+        </div>
+      </PromoSection>
+
+      {/* 2028 의대 학종 변화 — /susi/jonghap/2028 로 (2026-12-20) */}
+      <PromoSection
+        eyebrow="2028 학종"
+        EyebrowIcon={FileStack}
+        title="이 학년이 치르는 의대 학종은 선배 때와 다릅니다"
+        subtitle="서울대 지역균형 최저 폐지, 고려대 계열적합 면접 폐지, 내신 5등급제. 바뀐 내용을 시행계획 원문으로 정리했습니다."
+      >
+        <div className="mx-auto grid max-w-5xl border border-hair-strong sm:grid-cols-3">
+          {[
+            { k: "의대 수시 중 최저 없이", v: `${HAKJONG.noMin}명`, s: `${HAKJONG.noMinPct}%` },
+            { k: "서울대 지역균형 의학과", v: `${SNU_JIGYUN.medSeats}명`, s: "수능최저 없음" },
+            { k: "내신 1등급", v: "상위 10%", s: "9등급제는 4%" },
+          ].map((t, i) => (
+            <div key={t.k} className={`bg-paper-50 px-6 py-6 text-center ${i > 0 ? "border-t border-hair-strong sm:border-l sm:border-t-0" : ""}`}>
+              <p className="text-[12px] font-light text-ink-500">{t.k}</p>
+              <p className="display tnum mt-2 text-[1.75rem] leading-none text-ink-900">{t.v}</p>
+              <p className="mt-2 text-[12px] text-jade-700">{t.s}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 flex justify-center">
+          <InkButton href={HAKJONG_PATH} label="2028 의대 학종 변화 보기" />
         </div>
       </PromoSection>
 

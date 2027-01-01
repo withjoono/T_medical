@@ -22,7 +22,9 @@ import {
   LinkCards,
   SourceNote,
   FinalCTA,
+  InkButton,
 } from "../../_site/components";
+import { NATIONAL as HAKJONG } from "@/lib/hakjong-2028";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/susi/jonghap" },
@@ -144,6 +146,16 @@ export default function JonghapPage() {
         ]}
       />
 
+      {/* 현 고2(2028학년도)는 /susi/jonghap/2028 — 2026-12-20 */}
+      <div className="border-t border-hair bg-jade-50 px-6 py-8 sm:px-12">
+        <div className="mx-auto flex max-w-5xl flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[14px] font-light leading-[1.85] text-ink-700">
+            <span className="font-semibold text-ink-900">현 고2라면 — 2028학년도 의대 학종은 달라집니다.</span>{" "}
+            의대 수시 {HAKJONG.susi.toLocaleString("ko-KR")}명 중 {HAKJONG.noMin}명이 수능최저 없이, 서울대 지역균형은 최저 폐지.
+          </p>
+          <InkButton href="/susi/jonghap/2028" label="2028 변화 보기" className="shrink-0" />
+        </div>
+      </div>
 
       <PromoSection
         eyebrow="EVALUATION"
