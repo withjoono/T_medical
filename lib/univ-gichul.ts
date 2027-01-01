@@ -102,6 +102,12 @@ export type UnivGichul = {
 
 export const UNIV_GICHUL: UnivGichul[] = GICHUL_DATA as UnivGichul[];
 
+/** 자료실(/jaryosil)·메인에 적는 합계 — 정리해 둔 문항 수를 데이터에서 센다 */
+export const GICHUL_TOTALS = {
+  univs: UNIV_GICHUL.filter((u) => u.questions.length > 0).length,
+  questions: UNIV_GICHUL.reduce((s, u) => s + u.questions.length, 0),
+};
+
 export function gichulHref(field: GichulField, slug: string) {
   return `/interview/${field}/${slug}`;
 }

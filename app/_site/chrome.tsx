@@ -5,6 +5,8 @@ import { MediHeader } from "./medi-header";
 import { KakaoFloat, KakaoLink } from "./kakao-button";
 import { HideAfter } from "./hide-after";
 import { JUNGSI_BAND_UNTIL } from "@/lib/jungsi";
+import { LIBRARY_PATH } from "@/lib/library";
+import { ClassBridge } from "./class-bridge";
 import { Phone, Mail, LucideIcon } from "lucide-react";
 
 /** 상단 네비 = 사이트맵. 새 페이지를 추가하면 여기에도 등록한다.
@@ -29,26 +31,49 @@ type NavItem = {
   children?: NavChild[];
 };
 
+/** 순서 (2027-01-01 사용자와 정함): 수업이 앞, 정보는 '입시 자료실' 하나로 모은다.
+ *  정보 페이지를 새로 만들면 자료실(lib/library.ts)과 여기 '입시 자료실' 아래에 넣는다. */
 const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "홈" },
   {
-    href: "/univ",
-    label: "대학별 안내",
+    href: "/uidae-class",
+    label: "겨울방학반",
     children: [
-      { href: "/univ", label: "대학별 전형 · 면접 전체" },
-      { href: "/ipkyul/uiye", label: "의예과 입결" },
+      { href: "/uidae-class", label: "의치한약수반 모집" },
+      { href: "/uidae-class/2028", label: "2028반 (현 고2)" },
+      { href: "/uidae-class/2029", label: "2029반 (현 고1)" },
+      { href: "/winter-planner", label: "겨울방학 플래너" },
     ],
   },
   {
-    href: "/susi",
-    label: "수시",
+    href: "/consulting-2028",
+    label: "컨설팅",
     children: [
-      { href: "/susi", label: "수시 전형 총정리" },
-      { href: "/susi/gyogwa", label: "교과전형" },
-      { href: "/susi/jonghap", label: "학생부종합" },
-      { href: "/susi/jonghap/2028", label: "2028 의대 학종 변화" },
-      { href: "/susi/nonsul", label: "논술전형" },
-      { href: "/jiyeok-uisa", label: "지역의사 선발전형" },
+      { href: "/consulting-2028", label: "의대 수시 컨설팅" },
+      { href: "/uidae-consulting", label: "생기부 컨설팅 (고1·고2)" },
+      { href: "/tamgu", label: "탐구보고서 컨설팅" },
+      { href: "/jungsi/consulting", label: "의대 정시 컨설팅", until: JUNGSI_BAND_UNTIL },
+    ],
+  },
+  {
+    href: "/interview",
+    label: "면접 수업",
+    children: [
+      { href: "/interview", label: "면접 수업 안내" },
+      { href: "/interview/uidae", label: "의대 면접" },
+      // ↓ 의대 면접의 하위 단계 — globals.css 가 들여쓴다(href 를 바꾸면 거기도 고칠 것)
+      { href: "/interview/mmi", label: "MMI 면접" },
+      { href: "/interview/injeokseong", label: "인·적성 면접" },
+      { href: "/interview/jesimun", label: "제시문 면접" },
+      { href: "/interview/chidae", label: "치대 면접" },
+      { href: "/interview/hanuidae", label: "한의대 면접" },
+      { href: "/interview/yakdae", label: "약대 면접" },
+      { href: "/interview/suuidae", label: "수의대 면접" },
+      { href: "/teachers", label: "면접 강사진" },
+      { href: "/interview/ai", label: "AI 모의면접", group: "혼자 연습" },
+      // 면접 시스템(수시앱에서 가져옴) — 로그인 학생 화면. 검색에는 내지 않는다(noindex)
+      { href: "/interview/me", label: "내 면접 · 수업 일정", group: "내 수업" },
+      { href: "/interview/class", label: "면접 수업 예약", group: "내 수업" },
     ],
   },
   {
@@ -62,63 +87,20 @@ const NAV_ITEMS: NavItem[] = [
     ],
   },
   {
-    href: "/overseas",
-    label: "해외·특례",
-    // 해외 의대 경유 루트 + 해외고·재외국민 특례 의치한약수(/teukrye → 상세는 T특례 teukrye.kr) — 2026-12-21
+    href: LIBRARY_PATH,
+    label: "입시 자료실",
     children: [
-      { href: "/overseas", label: "해외 의대 경유 루트" },
-      { href: "/teukrye", label: "해외고·특례 의치한약수" },
-    ],
-  },
-  {
-    href: "/ipkyul",
-    label: "입시정보",
-    // 입결 = 대학 공시 입시 컷라인(학원 합격실적 아님). 다른 입시정보가 생기면 group 을 달리해 아래에 붙인다.
-    children: [
-      { href: "/ipkyul", label: "의치한약수 입결 전체", group: "입결" },
-      { href: "/ipkyul/uiye", label: "의예과 입결", group: "입결" },
-      { href: "/ipkyul/chiuiye", label: "치의예과 입결", group: "입결" },
-      { href: "/ipkyul/hanuiye", label: "한의예과 입결", group: "입결" },
-      { href: "/ipkyul/suuiye", label: "수의예과 입결", group: "입결" },
-      { href: "/ipkyul/yakhak", label: "약학과 입결", group: "입결" },
-    ],
-  },
-  {
-    href: "/uidae-consulting",
-    label: "컨설팅",
-    // 관리형 상품 묶음. 첫 줄이 드롭다운의 진입로(부모 label 은 버튼이 된다)
-    children: [
-      { href: "/uidae-consulting", label: "고1·고2 의대 컨설팅" },
-      { href: "/jungsi/consulting", label: "의대 정시 컨설팅", until: JUNGSI_BAND_UNTIL },
-      { href: "/consulting-2028", label: "2028 수시·정시 컨설팅" },
-      { href: "/uidae-class", label: "의대·약대·수의대반 모집" },
-      // ↓ 의대반 모집의 하위 — 학년별 반
-      { href: "/uidae-class/2028", label: "2028반 (현 고2)" },
-      { href: "/uidae-class/2029", label: "2029반 (현 고1)" },
-      { href: "/tamgu", label: "탐구보고서 컨설팅" },
-      { href: "/winter-planner", label: "겨울방학 플래너", group: "시즌" },
-    ],
-  },
-  {
-    href: "/interview",
-    label: "면접",
-    children: [
-      { href: "/interview", label: "의약학 면접 전체" },
-      { href: "/interview/uidae", label: "의대 면접" },
-      // ↓ 의대 면접의 하위 단계 — globals.css 가 들여쓴다(href 를 바꾸면 거기도 고칠 것)
-      { href: "/interview/mmi", label: "MMI 면접" },
-      { href: "/interview/injeokseong", label: "인·적성 면접" },
-      { href: "/interview/jesimun", label: "제시문 면접" },
-      { href: "/interview/chidae", label: "치대 면접" },
-      { href: "/interview/hanuidae", label: "한의대 면접" },
-      { href: "/interview/yakdae", label: "약대 면접" },
-      { href: "/interview/suuidae", label: "수의대 면접" },
-      { href: "/teachers", label: "면접 강사진" },
-      { href: "/interview/chuseok", label: "추석/10월 연휴 면접", group: "시즌 특강" },
-      { href: "/interview/ai", label: "AI 모의면접", group: "혼자 연습" },
-      // 면접 시스템(수시앱에서 가져옴) — 로그인 학생 화면. 검색에는 내지 않는다(noindex)
-      { href: "/interview/me", label: "내 면접 · 수업 일정", group: "내 수업" },
-      { href: "/interview/class", label: "면접 수업 예약", group: "내 수업" },
+      { href: LIBRARY_PATH, label: "자료실 전체" },
+      { href: "/susi/jonghap/2028", label: "2028 의대 학종 변화", group: "수시 전형" },
+      { href: "/susi", label: "수시 전형 총정리", group: "수시 전형" },
+      { href: "/susi/gyogwa", label: "교과전형", group: "수시 전형" },
+      { href: "/susi/jonghap", label: "학생부종합", group: "수시 전형" },
+      { href: "/susi/nonsul", label: "논술전형", group: "수시 전형" },
+      { href: "/jiyeok-uisa", label: "지역의사 선발전형", group: "수시 전형" },
+      { href: "/univ", label: "대학별 의대 전형", group: "대학 · 입결" },
+      { href: "/ipkyul", label: "의치한약수 입시결과", group: "대학 · 입결" },
+      { href: "/overseas", label: "해외 의대 경유 루트", group: "해외 · 특례" },
+      { href: "/teukrye", label: "해외고·특례 의치한약수", group: "해외 · 특례" },
     ],
   },
   { href: "/guide", label: "사용법" },
@@ -157,10 +139,11 @@ const FOOTER_COLUMNS: { heading: string; links: { href: string; label: string; u
     {
       heading: "수업 · 자료",
       links: [
+        { href: LIBRARY_PATH, label: "입시 자료실" },
         { href: "/ipkyul", label: "입시결과" },
-        { href: "/consulting-2028", label: "2028 수시·정시 컨설팅" },
-        { href: "/uidae-consulting", label: "고1·고2 의대 컨설팅" },
-        { href: "/uidae-class", label: "의대·약대·수의대반 모집" },
+        { href: "/consulting-2028", label: "의대 수시 컨설팅" },
+        { href: "/uidae-consulting", label: "생기부 컨설팅 (고1·고2)" },
+        { href: "/uidae-class", label: "의치한약수반 모집" },
         { href: "/uidae-class/2028", label: "2028 의대반 (현 고2)" },
         { href: "/uidae-class/2029", label: "2029 의대반 (현 고1)" },
         { href: "/winter-planner", label: "겨울방학 플래너" },
@@ -200,6 +183,8 @@ export function SiteChrome({
       <a className="skip-link" href="#main-content">본문으로 바로가기</a>
 
       <main id="main-content" tabIndex={-1}>{children}</main>
+      {/* 자료 페이지 끝마다 "이 자료로 이렇게 수업합니다" */}
+      <ClassBridge />
 
       {/* ===== 풋터 ===== */}
       <section id="contact" className="scroll-mt-32 border-t bg-white px-6 py-10 text-slate-700">

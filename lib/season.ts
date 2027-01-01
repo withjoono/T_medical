@@ -15,3 +15,9 @@ export const INTERVIEW_SEASON_OPEN: boolean = false;
  *  켜져 있어도 원서접수 마지막 날(lib/jungsi.ts JUNGSI_BAND_UNTIL)이 지나면 브라우저에서 저절로 사라진다.
  *  다음 시즌: lib/jungsi.ts 의 일정·군별 인원·가격을 새 학년도로 고친 뒤 켠다. */
 export const JUNGSI_SEASON_OPEN: boolean = true;
+
+/** 메인 첫 화면의 주인공 — 겨울방학 의치한약수반 (2027-01-01 사용자: "이게 사실 가장 메인이 돼야 돼")
+ *  이 시각이 지나면 첫 화면이 의대 수시 컨설팅으로 저절로 바뀐다. 다음 겨울에는 두 날짜만 고친다. */
+export const WINTER_CLASS_UNTIL = "2027-03-02T00:00:00+09:00";
+/** 남은 주를 셀 기준 — 3월 첫 등교일 */
+export const SCHOOL_START = "2027-03-02T00:00:00+09:00";

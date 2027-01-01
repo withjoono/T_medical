@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Home from "./_site/home";
 
-const SHARE_TITLE = "T메디 - 의대 입시 (수시·정시·해외 의대)";
+const SHARE_TITLE = "T메디 - 겨울방학 의치한약수반 모집";
 const SHARE_DESCRIPTION =
-  "의대 진학 전문 입시 포털. 수시 교과·종합·논술 전형, 정시 전략, 해외 의대 경유 루트까지 2027학년도 기준으로 정리. 치대·한의대·약대·수의대 진학 전략도 함께.";
+  "현 고1·고2 대상. 매일 끝낸 학습량을 반 안에서 비교하고, 계획과 생기부 방향은 선생님이 잡습니다. 의대 수시 컨설팅과 MMI 면접 수업까지.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  title: "T Medi | 의대 진학 전문 포털 — 수시·정시·해외 의대 경유 루트",
+  title: "T Medi | 겨울방학 의치한약수반 · 의대 수시 컨설팅 · 생기부 · MMI 면접",
   description:
-    "의대 진학 전문 포털 T Medi. 고3 수시(교과·종합·논술), 의대 정시 합격예측과 컨설팅, 해외 의대를 거쳐 국내 의사면허까지 — 의대로 이어지는 모든 경로를 2027학년도 기준으로 정리했습니다. 치대·한의대·약대·수의대까지 함께. tmedi.kr",
+    "의대·치대·한의대·약대·수의대 목표 학생의 겨울방학반을 모집합니다. 매일 끝낸 학습량을 반 안에서 비교하고, 계획과 생기부 방향은 선생님이 잡습니다. 의대 수시 컨설팅, 생기부 컨설팅, MMI 면접 수업과 입시 자료실. tmedi.kr",
   // 홈의 공유 카드 — 레이아웃에 두면 다른 페이지까지 이 제목으로 공유된다(app/layout.tsx 주석)
   openGraph: {
     type: "website",
