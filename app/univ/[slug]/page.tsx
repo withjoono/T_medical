@@ -11,6 +11,7 @@ import {
   MessagesSquare,
   Scale,
   Building2,
+  CalendarClock,
 } from "lucide-react";
 import {
   PromoHero,
@@ -24,6 +25,8 @@ import { UNIV_PAGES, getUnivPage, quotaByType } from "@/lib/univ";
 import { formatKo } from "@/lib/mmi-schedule";
 import { CrossFieldLinks } from "../../interview/_crossfield";
 import { crossFieldLinks } from "@/lib/field-crosslinks";
+import { Susi2028Block, Susi2028Jump } from "../_susi-2028";
+import { getSusi2028, insideTracks } from "@/lib/susi-2028";
 
 /** =========================================================================
  *  /univ/[slug] — 대학별 의대 **전형 소개** 페이지
@@ -49,6 +52,7 @@ export async function generateMetadata({
   const groups = quotaByType(u);
   const noInterview = u.hasInterview === false;
   const tracks = u.interview?.tracks ?? [];
+  const s28 = getSusi2028(u.slug);
 
   const sentences = [
     `${u.name} 2027학년도 수시 전형 안내.`,
@@ -56,6 +60,7 @@ export async function generateMetadata({
     groups.length > 0 ? `${groups.map((g) => `${g.type} ${g.quota}명`).join(", ")}.` : "",
     noInterview ? "2027학년도 면접 미실시." : tracks.length > 0 ? `면접 실시 ${tracks.length}개 전형.` : "",
     "전형별 모집인원·수능최저·선발모형을 한 표에서 비교할 수 있습니다.",
+    s28 ? `현 고2가 치르는 2028학년도 수시 ${insideTracks(s28).length}개 전형도 시행계획 원문으로 따로 실었습니다.` : "",
   ].filter(Boolean);
   const description = sentences.join(" ");
 
@@ -114,6 +119,7 @@ export default async function UnivPage({
   ].sort();
   /** 같은 대학의 치·한·약·수 면접 — 이미 색인된 이 페이지에서 계열 페이지로 가는 길 */
   const cross = crossFieldLinks(u.short, "uidae");
+  const s28 = getSusi2028(u.slug);
 
   const stats = [
     u.admission
@@ -158,6 +164,9 @@ export default async function UnivPage({
         items={stats}
         caption="2027학년도 수시 모집요강 및 T스쿨 수시 DB 기준. 최종 수치는 각 대학 모집요강에서 확정됩니다."
       />
+
+      {/* 현 고2(2028학년도) — 시행계획 원문을 확인한 대학만. 위아래 2027 값과 섞이지 않게 학년도를 크게 적는다. */}
+      {s28 && <Susi2028Jump u={s28} />}
 
       {/* 전형안내 카드. 면접 카드(/og/univ/<slug>.png)와 숫자가 겹치지 않는다 —
           이쪽은 모집인원·전형 수·구성·공시 입결, 저쪽은 면접일·방식.
@@ -231,7 +240,7 @@ export default async function UnivPage({
       <PromoSection
         eyebrow="ADMISSION"
         EyebrowIcon={ClipboardCheck}
-        title="전형 안내"
+        title="2027학년도 전형 안내"
         subtitle={
           u.admission
             ? `${u.short} 의예과가 2027학년도 수시에서 뽑는 ${u.admission.units.length}개 전형입니다. 유형별로 끊어 정리했습니다.`
@@ -246,6 +255,15 @@ export default async function UnivPage({
           </p>
         )}
       </PromoSection>
+
+      {/* ===== 1-2. 2028학년도 수시 (현 고2) — lib/susi-2028.ts ===== */}
+      {s28 && (
+        <div id="susi-2028" className="scroll-mt-28">
+          <PromoSection eyebrow="현 고2" EyebrowIcon={CalendarClock} tone="muted">
+            <Susi2028Block u={s28} />
+          </PromoSection>
+        </div>
+      )}
 
       {/* ===== 2. 면접 — 요약만, 본문은 면접 페이지 ===== */}
       <PromoSection
