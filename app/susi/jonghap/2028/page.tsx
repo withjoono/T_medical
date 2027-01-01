@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   BookOpenCheck,
   CircleHelp,
@@ -226,6 +227,11 @@ export default function Hakjong2028Page() {
           tone="muted"
         >
           <NoMinTable />
+          <p className="mx-auto mt-5 max-w-5xl text-[14px] leading-[1.8] text-ink-600">
+            지역인재 · 기회균형 전형과 제주대 지역의사 전형은 이 표에 없습니다. 모두 넣은 대학별 인원과 최저는{" "}
+            <Link href="/susi/2028" className="font-semibold text-jade-700 underline underline-offset-4">2028 대학별 수시 전형</Link>
+            에 있습니다.
+          </p>
           <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-2">
             <div className="border border-hair-strong bg-white p-6">
               <p className="eyebrow text-brass-600">최저도 면접도 없다</p>

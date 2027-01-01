@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { MEDICAL_CLASS_GRADES } from "@/lib/medical-class";
-import { NO_MIN_TRACKS } from "@/lib/hakjong-2028";
+import { SUSI_2028 } from "@/lib/susi-2028";
 import { CONSULTING_2028_SESSIONS } from "@/lib/consulting-2028";
 
 /** =========================================================================
@@ -184,14 +184,21 @@ export function SusiSessions() {
   );
 }
 
-/** 상담에서 펴 놓는 자료의 실물 — 2028 의대 학종 가운데 수능최저가 없는 전형 */
-export function TrackSample({ count = 6 }: { count?: number }) {
-  const rows = [...NO_MIN_TRACKS].sort((a, b) => b.seats - a.seats).slice(0, count);
+/** 상담에서 펴 놓는 자료의 실물 — 2028 의대 학종 가운데 수능최저가 없고 출신 지역을 따지지 않는 전형.
+ *  동점에서 자르면 같은 인원의 대학이 빠지므로 개수가 아니라 인원(minSeats)으로 자른다. */
+export function TrackSample({ minSeats = 16 }: { minSeats?: number }) {
+  const rows = SUSI_2028.flatMap((u) =>
+    u.tracks
+      .filter((t) => t.kind === "종합" && t.min === "없음" && !t.outside && (t.group === "일반" || t.group === "추천"))
+      .map((t) => ({ univ: u.univ, track: t.name, seats: t.seats ?? 0, interviewPct: t.interviewPct })),
+  )
+    .filter((r) => r.seats >= minSeats)
+    .sort((a, b) => b.seats - a.seats);
   const max = rows[0].seats;
   return (
     <figure className="border border-hair-strong bg-white">
       <figcaption className="border-b border-hair px-6 py-4 text-[15px] font-semibold text-ink-900">
-        2028 의대 학종, 수능최저가 없는 전형
+        2028 의대 학종, 수능최저가 없는 전형 <span className="text-[13px] font-normal text-ink-600">{minSeats}명 이상</span>
       </figcaption>
       <ul className="px-6 py-2">
         {rows.map((r, i) => (
@@ -210,7 +217,7 @@ export function TrackSample({ count = 6 }: { count?: number }) {
         ))}
       </ul>
       <p className="border-t border-hair bg-paper-100 px-6 py-3.5 text-[12.5px] leading-[1.7] text-ink-600">
-        각 대학 2028학년도 대학입학전형시행계획 기준. 최종 인원은 모집요강에서 확정됩니다.
+        각 대학 2028학년도 대학입학전형시행계획 기준, 지역 제한이 있는 전형은 뺐습니다. 최종 인원은 모집요강에서 확정됩니다.
       </p>
     </figure>
   );

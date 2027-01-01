@@ -188,7 +188,7 @@ export default function Home() {
             <GradeClasses />
           </div>
           <p className="mt-6 text-[14px] leading-[1.8] text-ink-600">
-            목표 계열이 같은 학생끼리 반을 나눕니다. 개강일, 정원, 수강료는 상담에서 안내합니다.
+            반 편성과 개강일, 정원, 수강료는 상담에서 안내합니다.
           </p>
         </Block>
       </HideAfter>
@@ -216,6 +216,9 @@ export default function Home() {
             <div className="mt-7">
               <InkButton href={CONSULTING_2028_PATH} label="수시 컨설팅 자세히" />
             </div>
+            <Link href="/susi/2028" className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-jade-700">
+              대학별 2028 전형 전체 보기 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
           <TrackSample />
         </div>

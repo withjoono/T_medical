@@ -31,7 +31,8 @@ export const LIBRARY_GROUPS: LibraryGroup[] = [
     lessonHref: "/consulting-2028",
     lessonLabel: "의대 수시 컨설팅",
     items: [
-      { href: "/susi/jonghap/2028", title: "2028 의대 학종 변화", body: "현 고2가 치르는 해. 최저 없는 전형, 서울대 지역균형, 내신 5등급제.", year: "2028" },
+      { href: "/susi/2028", title: "2028 대학별 수시 전형", body: "현 고2가 치르는 해. 28개 대학의 전형별 인원, 수능 최저, 지원 자격을 시행계획 원문으로.", year: "2028" },
+      { href: "/susi/jonghap/2028", title: "2028 의대 학종 변화", body: "최저 없는 전형, 서울대 지역균형, 내신 5등급제.", year: "2028" },
       { href: "/susi", title: "의대 수시 전형 총정리", body: "교과 · 종합 · 논술 세 전형의 모집 규모와 수능 최저.", year: "2027" },
       { href: "/susi/gyogwa", title: "학생부교과전형", body: "환산 등급, 1단계 배수, 면접이 있는 교과전형.", year: "2027" },
       { href: "/susi/jonghap", title: "학생부종합전형", body: "대학이 보는 평가 요소와 일정.", year: "2027" },

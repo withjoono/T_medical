@@ -91,6 +91,7 @@ const NAV_ITEMS: NavItem[] = [
     label: "입시 자료실",
     children: [
       { href: LIBRARY_PATH, label: "자료실 전체" },
+      { href: "/susi/2028", label: "2028 대학별 수시 전형", group: "수시 전형" },
       { href: "/susi/jonghap/2028", label: "2028 의대 학종 변화", group: "수시 전형" },
       { href: "/susi", label: "수시 전형 총정리", group: "수시 전형" },
       { href: "/susi/gyogwa", label: "교과전형", group: "수시 전형" },
@@ -117,6 +118,7 @@ const FOOTER_COLUMNS: { heading: string; links: { href: string; label: string; u
         { href: "/susi", label: "수시 전형 총정리" },
         { href: "/susi/gyogwa", label: "학생부교과전형" },
         { href: "/susi/jonghap", label: "학생부종합전형" },
+        { href: "/susi/2028", label: "2028 대학별 수시 전형" },
         { href: "/susi/jonghap/2028", label: "2028 의대 학종 변화" },
         { href: "/susi/nonsul", label: "논술전형" },
         { href: "/jiyeok-uisa", label: "지역의사 선발전형" },

@@ -28,7 +28,7 @@ export default function Page() {
         <div className="mx-auto max-w-6xl">
           <h1 className="display text-[2rem] leading-[1.35] text-ink-900 sm:text-[2.75rem]">입시 자료실</h1>
           <p className="mt-4 max-w-2xl text-[16px] leading-[1.85] text-ink-700">
-            수업과 상담에서 펴 놓는 자료입니다. 대학이 공시하거나 모집요강에 적은 것만 실었습니다.
+            수업과 상담에서 펴 놓는 자료입니다. 대학 공시와 모집요강, 시행계획을 원문으로 정리했습니다.
           </p>
           <dl className="mt-9 grid grid-cols-2 border-l border-t border-hair-strong bg-paper-50 lg:grid-cols-4">
             {LIBRARY_TOTALS.map((t) => (

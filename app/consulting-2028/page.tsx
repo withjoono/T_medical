@@ -66,12 +66,12 @@ const SUSI_STEPS = [
   },
   {
     stage: WHEN.susi[1],
-    title: "두 번째 상담 (대면)",
+    title: "두 번째 상담",
     body: "3학년 첫 시험 결과를 놓고 처음 정한 전형이 여전히 맞는지 다시 봅니다. 기말고사가 남아 있어 아직 바꿀 수 있을 때입니다.",
   },
   {
     stage: WHEN.susi[2],
-    title: "세 번째 상담 (대면)",
+    title: "세 번째 상담",
     body: "수시에 들어가는 내신이 모두 정해진 때입니다. 수능 최저 가능성까지 놓고 수시 6장을 정합니다.",
   },
   {
@@ -89,12 +89,12 @@ const JUNGSI_STEPS = [
   },
   {
     stage: WHEN.jungsi[1],
-    title: "정시 두 번째 상담 (대면)",
+    title: "정시 두 번째 상담",
     body: "그동안 오른 과목과 남은 과목을 보고 목표 의대를 다시 맞춥니다. 수시를 함께 쓴다면 정시 목표선도 이때 정합니다.",
   },
   {
     stage: WHEN.jungsi[2],
-    title: "정시 세 번째 상담 (대면)",
+    title: "정시 세 번째 상담",
     body: "수능 성적으로 대학별 반영 방식의 유불리를 따지고 가·나·다군 세 장을 정합니다.",
   },
   {
@@ -106,7 +106,7 @@ const JUNGSI_STEPS = [
 
 const INCLUDED = [
   `상담 ${SESSIONS}회 — 지금, 그리고 성적이 새로 나올 때마다`,
-  "두 번째와 세 번째 상담은 대면",
+  "상담은 모두 1:1 줌",
   "원서 접수 기간 긴급 컨설팅",
 ];
 
@@ -168,7 +168,7 @@ export default function Consulting2028Page() {
 
       <PromoHero
         badge={CONSULTING_2028.audience}
-        title="2028 의대 수시·정시 컨설팅,"
+        title={"2028 의대 수시\u2060·\u2060정시 컨설팅,"}
         highlight="지금 시작합니다"
         body={`원서철에 처음 만나면 바꿀 수 있는 것이 많지 않습니다. 그래서 상담 ${SESSIONS}회를 원서철에 몰지 않습니다. 지금 방향을 정하고, 성적이 새로 나올 때마다 다시 만나 전형을 맞춥니다. 수시와 정시 각각 ${CONSULTING_2028_PRICE}입니다.`}
         primaryHref="#contact"
